@@ -7,12 +7,12 @@ entry = "src/Main.tnx"
 [[dependencies]]
 group = "tinox.core"
 artifactId = "ui"
-version = "1.0.10"
+version = "1.0.11"
 
 [[dependencies]]
 group = "tinox.core"
 artifactId = "http_server"
-version = "1.0.3"
+version = "1.0.4"
 
 [[dependencies]]
 group = "tinox.core"

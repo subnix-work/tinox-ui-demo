@@ -73,6 +73,7 @@ namespace tinoxuidemo
         var dropdownSelected: String;
         var datePickerValue: String;
         var fileUploadName: String;
+        var fileUploadShowProgress: Bool;
         var progressValue: Float64;
         var notificationKind: String;
         var tabsActiveIndex: Int64;
@@ -101,6 +102,7 @@ namespace tinoxuidemo
                 this.dropdownSelected = "Cat";
                 this.datePickerValue = "2026-01-01";
                 this.fileUploadName = "";
+                this.fileUploadShowProgress = true;
                 this.notificationKind = "info";
                 this.passwordFieldValue = "";
                 this.emailFieldValue = "";
@@ -223,7 +225,11 @@ namespace tinoxuidemo
             {
                 return DocPage::render(
                     FileUploadPage.title(), FileUploadPage.description(),
-                    FileUploadPage.demo(this.fileUploadName, fn(v: String) { app.fileUploadName = v; }),
+                    FileUploadPage.demo(
+                        this.fileUploadName, this.fileUploadShowProgress,
+                        fn(v: String) { app.fileUploadName = v; },
+                        fn(v: String) { app.fileUploadShowProgress = (v == "true"); }
+                    ),
                     FileUploadPage.sourceCode()
                 );
             }

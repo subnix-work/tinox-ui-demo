@@ -8,10 +8,10 @@ namespace tinoxuidemo.pages
 
         fnc description() -> String
         {
-            return "Component::fileUpload(onChange) reports only the picked file's NAME in v1, not its binary content -- enough for a filename-based workflow; real content upload is a documented follow-up.";
+            return "Component::fileUpload(uploadUrl, showProgress, onChange) really uploads the picked file's bytes (base64 over an app-provided companion HttpServer route) and can show an inline percent + estimated-time-remaining readout, driven by the browser's real upload progress events -- toggle it below.";
         }
 
-        fnc demo(fileName: String, onChange: fnc(String) -> Nothing) -> Component
+        fnc demo(fileName: String, showProgress: Bool, onChange: fnc(String) -> Nothing, onToggleProgress: fnc(String) -> Nothing) -> Component
         {
             var status: String = "No file selected.";
             if (fileName != "")
@@ -19,7 +19,11 @@ namespace tinoxuidemo.pages
                 status = "Picked: " + fileName;
             }
             return Component::vbox([
-                Component::fileUpload(onChange),
+                Component::hbox([
+                    Component::checkbox(showProgress, onToggleProgress),
+                    Component::label("Show upload progress (%/ETA)")
+                ]),
+                Component::fileUpload(":8482/upload", showProgress, onChange),
                 Component::label(status)
             ]);
         }
@@ -28,10 +32,15 @@ namespace tinoxuidemo.pages
         {
             return r#"// App state:
 var pickedFile: String;
+var showProgress: Bool;
 
 // Render:
 Component::vbox([
-    Component::fileUpload(fn(v: String) { app.pickedFile = v; }),
+    Component::hbox([
+        Component::checkbox(app.showProgress, fn(v: String) { app.showProgress = (v == "true"); }),
+        Component::label("Show upload progress (%/ETA)")
+    ]),
+    Component::fileUpload(":8482/upload", app.showProgress, fn(v: String) { app.pickedFile = v; }),
     Component::label(app.pickedFile == "" ? "No file selected." : ("Picked: " + app.pickedFile))
 ]);"#;
         }
