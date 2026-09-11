@@ -1,0 +1,32 @@
+import tinox.core.ui;
+
+namespace tinoxuidemo.pages
+{
+    class HBoxPage
+    {
+        fnc title() -> String { return "HBox"; }
+
+        fnc description() -> String
+        {
+            return "Component::hbox(children) lays its children out horizontally -- pair it with Component::spacer() to push items apart.";
+        }
+
+        fnc demo() -> Component
+        {
+            return Component::hbox([
+                Component::label("Left").withStyle("background:#1e293b;padding:8px;"),
+                Component::label("Middle").withStyle("background:#1e293b;padding:8px;"),
+                Component::label("Right").withStyle("background:#1e293b;padding:8px;")
+            ]);
+        }
+
+        fnc sourceCode() -> String
+        {
+            return r#"Component::hbox([
+    Component::label("Left").withStyle("background:#1e293b;padding:8px;"),
+    Component::label("Middle").withStyle("background:#1e293b;padding:8px;"),
+    Component::label("Right").withStyle("background:#1e293b;padding:8px;")
+]);"#;
+        }
+    }
+}

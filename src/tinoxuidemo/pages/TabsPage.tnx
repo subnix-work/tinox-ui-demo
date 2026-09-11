@@ -1,0 +1,37 @@
+import tinox.core.ui;
+
+namespace tinoxuidemo.pages
+{
+    class TabsPage
+    {
+        fnc title() -> String { return "Tabs"; }
+
+        fnc description() -> String
+        {
+            return "Component::tabs(labels, activeIndex, content, onTabChange) renders a clickable header strip plus whatever content the app passes for the currently active tab -- Tabs itself holds no state, the app tracks activeIndex.";
+        }
+
+        fnc demo(activeIndex: Int64, onTabChange: fnc(String) -> Nothing) -> Component
+        {
+            let labels: List<String> = ["First", "Second", "Third"];
+            var content: Component = Component::label("Content of the first tab.");
+            if (activeIndex == 1) { content = Component::label("Content of the second tab."); }
+            if (activeIndex == 2) { content = Component::label("Content of the third tab."); }
+            return Component::tabs(labels, activeIndex, content, onTabChange);
+        }
+
+        fnc sourceCode() -> String
+        {
+            return r#"// App state:
+var activeTab: Int64;
+
+// Render:
+let labels: List<String> = ["First", "Second", "Third"];
+var content: Component = Component::label("Content of the first tab.");
+if (app.activeTab == 1) { content = Component::label("Content of the second tab."); }
+if (app.activeTab == 2) { content = Component::label("Content of the third tab."); }
+
+Component::tabs(labels, app.activeTab, content, fn(v: String) { app.activeTab = v.toInt(); });"#;
+        }
+    }
+}

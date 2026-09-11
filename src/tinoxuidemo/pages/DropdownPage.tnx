@@ -1,0 +1,36 @@
+import tinox.core.ui;
+
+namespace tinoxuidemo.pages
+{
+    class DropdownPage
+    {
+        fnc title() -> String { return "Dropdown (Select)"; }
+
+        fnc description() -> String
+        {
+            return "Component::dropdown(options, selected, onChange) renders a native <select>. Named \"dropdown\" rather than \"select\", since select is a reserved Tinox keyword (the channel select statement).";
+        }
+
+        fnc demo(selected: String, onChange: fnc(String) -> Nothing) -> Component
+        {
+            let options: List<String> = ["Cat", "Dog", "Lizard", "Bird"];
+            return Component::vbox([
+                Component::dropdown(options, selected, onChange),
+                Component::label("Selected: " + selected)
+            ]);
+        }
+
+        fnc sourceCode() -> String
+        {
+            return r#"// App state:
+var petType: String;
+
+// Render:
+let options: List<String> = ["Cat", "Dog", "Lizard", "Bird"];
+Component::vbox([
+    Component::dropdown(options, app.petType, fn(v: String) { app.petType = v; }),
+    Component::label("Selected: " + app.petType)
+]);"#;
+        }
+    }
+}

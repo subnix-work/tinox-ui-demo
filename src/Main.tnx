@@ -1,0 +1,26 @@
+// Start: tinox run              (from inside tinox-ui-demo)
+// Open:  http://localhost:8480/
+import tinox.core.http_server;
+import tinoxuidemo.TinoxUiDemoApp;
+
+class Main
+{
+    // Companion static-asset server for codeblock.js -- @TinoxUIApp's own
+    // HTTP shell is compiler-generated and can't take extra routes, so
+    // this small, separately-bound HttpServer serves the one JS module
+    // tinoxuidemo.ui.CodeBlock's Component::jsComponent call loads via a
+    // cross-port ":8482/codeblock.js" moduleUrl. CORS is required since a
+    // dynamic import() across ports is a real cross-origin fetch.
+    fnc main() -> Int32
+    {
+        let assetServer: HttpServer = HttpServer::new(8482);
+        assetServer.get("/codeblock.js", ctx => {
+            let f = open("assets/codeblock.js");
+            let js: String = f.read();
+            f.close();
+            ctx.response.content(js, "application/javascript; charset=utf-8").cors("*");
+        });
+        assetServer.listen();
+        return 0;
+    }
+}

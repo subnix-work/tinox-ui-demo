@@ -1,0 +1,34 @@
+import tinox.core.ui;
+
+namespace tinoxuidemo.pages
+{
+    class BadgePage
+    {
+        fnc title() -> String { return "Badge"; }
+
+        fnc description() -> String
+        {
+            return "Component::badge(text, kind) is a small, persistent, inline status pill -- as opposed to notification()'s toast-like one-off message. kind: \"info\" | \"success\" | \"error\" | \"warning\".";
+        }
+
+        fnc demo() -> Component
+        {
+            return Component::hbox([
+                Component::badge("Info", "info"),
+                Component::badge("Success", "success"),
+                Component::badge("Error", "error"),
+                Component::badge("Warning", "warning")
+            ]);
+        }
+
+        fnc sourceCode() -> String
+        {
+            return r#"Component::hbox([
+    Component::badge("Info", "info"),
+    Component::badge("Success", "success"),
+    Component::badge("Error", "error"),
+    Component::badge("Warning", "warning")
+]);"#;
+        }
+    }
+}

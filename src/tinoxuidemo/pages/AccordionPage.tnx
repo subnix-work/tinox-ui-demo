@@ -1,0 +1,32 @@
+import tinox.core.ui;
+
+namespace tinoxuidemo.pages
+{
+    class AccordionPage
+    {
+        fnc title() -> String { return "Accordion"; }
+
+        fnc description() -> String
+        {
+            return "Component::accordion(sections) groups accordionSection(header, content, expanded) entries. Expand/collapse is handled entirely client-side -- the server never learns which section is open.";
+        }
+
+        fnc demo() -> Component
+        {
+            return Component::accordion([
+                Component::accordionSection("First section", Component::label("Content of the first section."), true),
+                Component::accordionSection("Second section", Component::label("Content of the second section."), false),
+                Component::accordionSection("Third section", Component::label("Content of the third section."), false)
+            ]);
+        }
+
+        fnc sourceCode() -> String
+        {
+            return r#"Component::accordion([
+    Component::accordionSection("First section", Component::label("Content of the first section."), true),
+    Component::accordionSection("Second section", Component::label("Content of the second section."), false),
+    Component::accordionSection("Third section", Component::label("Content of the third section."), false)
+]);"#;
+        }
+    }
+}

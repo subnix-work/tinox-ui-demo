@@ -1,0 +1,24 @@
+import tinox.core.ui;
+
+namespace tinoxuidemo.pages
+{
+    class DetailsPage
+    {
+        fnc title() -> String { return "Details"; }
+
+        fnc description() -> String
+        {
+            return "Component::details(summary, content, expanded) is a single collapsible panel -- implemented as an accordion() with exactly one section.";
+        }
+
+        fnc demo() -> Component
+        {
+            return Component::details("Shipping details", Component::label("Delivered to 12 Main St. on 2026-09-01."), false);
+        }
+
+        fnc sourceCode() -> String
+        {
+            return r#"Component::details("Shipping details", Component::label("Delivered to 12 Main St. on 2026-09-01."), false);"#;
+        }
+    }
+}

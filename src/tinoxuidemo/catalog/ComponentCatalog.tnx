@@ -1,0 +1,75 @@
+import tinoxuidemo.catalog.CatalogEntry;
+
+namespace tinoxuidemo.catalog
+{
+    // Single source of truth for the sidebar AND the app's page dispatch --
+    // both read from the same list, so a new widget only needs adding here
+    // plus one entry in TinoxUiDemoApp's dispatch, never a second nav list
+    // kept in sync by hand.
+    class ComponentCatalog
+    {
+        fnc all() -> List<CatalogEntry>
+        {
+            return [
+                CatalogEntry { id: "heading", label: "Heading", category: "Typography & Layout" },
+                CatalogEntry { id: "label", label: "Label", category: "Typography & Layout" },
+                CatalogEntry { id: "spacer", label: "Spacer", category: "Typography & Layout" },
+                CatalogEntry { id: "vbox", label: "VBox", category: "Typography & Layout" },
+                CatalogEntry { id: "hbox", label: "HBox", category: "Typography & Layout" },
+                CatalogEntry { id: "splitlayout", label: "SplitLayout", category: "Typography & Layout" },
+
+                CatalogEntry { id: "button", label: "Button", category: "Buttons & Links" },
+                CatalogEntry { id: "link", label: "Link", category: "Buttons & Links" },
+
+                CatalogEntry { id: "textfield", label: "TextField", category: "Inputs & Forms" },
+                CatalogEntry { id: "textarea", label: "TextArea", category: "Inputs & Forms" },
+                CatalogEntry { id: "numberfield", label: "NumberField", category: "Inputs & Forms" },
+                CatalogEntry { id: "intfield", label: "IntField", category: "Inputs & Forms" },
+                CatalogEntry { id: "checkbox", label: "Checkbox", category: "Inputs & Forms" },
+                CatalogEntry { id: "radiogroup", label: "RadioGroup", category: "Inputs & Forms" },
+                CatalogEntry { id: "dropdown", label: "Dropdown (Select)", category: "Inputs & Forms" },
+                CatalogEntry { id: "datepicker", label: "DatePicker", category: "Inputs & Forms" },
+                CatalogEntry { id: "fileupload", label: "FileUpload", category: "Inputs & Forms" },
+                CatalogEntry { id: "passwordfield", label: "PasswordField", category: "Inputs & Forms" },
+                CatalogEntry { id: "emailfield", label: "EmailField", category: "Inputs & Forms" },
+                CatalogEntry { id: "timepicker", label: "TimePicker", category: "Inputs & Forms" },
+                CatalogEntry { id: "datetimepicker", label: "DateTimePicker", category: "Inputs & Forms" },
+                CatalogEntry { id: "slider", label: "Slider", category: "Inputs & Forms" },
+                CatalogEntry { id: "combobox", label: "ComboBox", category: "Inputs & Forms" },
+                CatalogEntry { id: "checkboxgroup", label: "CheckboxGroup", category: "Inputs & Forms" },
+
+                CatalogEntry { id: "progressbar", label: "ProgressBar", category: "Data Display" },
+                CatalogEntry { id: "image", label: "Image", category: "Data Display" },
+                CatalogEntry { id: "notification", label: "Notification", category: "Data Display" },
+                CatalogEntry { id: "datagrid", label: "DataGrid", category: "Data Display" },
+                CatalogEntry { id: "avatar", label: "Avatar", category: "Data Display" },
+                CatalogEntry { id: "badge", label: "Badge", category: "Data Display" },
+                CatalogEntry { id: "card", label: "Card", category: "Data Display" },
+
+                CatalogEntry { id: "tabs", label: "Tabs", category: "Overlays & Navigation" },
+                CatalogEntry { id: "dialog", label: "Dialog", category: "Overlays & Navigation" },
+                CatalogEntry { id: "accordion", label: "Accordion", category: "Overlays & Navigation" },
+                CatalogEntry { id: "details", label: "Details", category: "Overlays & Navigation" },
+                CatalogEntry { id: "confirmdialog", label: "ConfirmDialog", category: "Overlays & Navigation" },
+                CatalogEntry { id: "breadcrumb", label: "Breadcrumb", category: "Overlays & Navigation" },
+                CatalogEntry { id: "menubar", label: "MenuBar", category: "Overlays & Navigation" },
+
+                CatalogEntry { id: "jscomponent", label: "JsComponent", category: "Advanced" },
+                CatalogEntry { id: "html", label: "Html (raw)", category: "Advanced" },
+                CatalogEntry { id: "tooltip", label: "Tooltip (withTooltip)", category: "Advanced" }
+            ];
+        }
+
+        fnc categories() -> List<String>
+        {
+            return [
+                "Typography & Layout",
+                "Buttons & Links",
+                "Inputs & Forms",
+                "Data Display",
+                "Overlays & Navigation",
+                "Advanced"
+            ];
+        }
+    }
+}

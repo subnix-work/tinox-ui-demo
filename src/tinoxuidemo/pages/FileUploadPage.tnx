@@ -1,0 +1,39 @@
+import tinox.core.ui;
+
+namespace tinoxuidemo.pages
+{
+    class FileUploadPage
+    {
+        fnc title() -> String { return "FileUpload"; }
+
+        fnc description() -> String
+        {
+            return "Component::fileUpload(onChange) reports only the picked file's NAME in v1, not its binary content -- enough for a filename-based workflow; real content upload is a documented follow-up.";
+        }
+
+        fnc demo(fileName: String, onChange: fnc(String) -> Nothing) -> Component
+        {
+            var status: String = "No file selected.";
+            if (fileName != "")
+            {
+                status = "Picked: " + fileName;
+            }
+            return Component::vbox([
+                Component::fileUpload(onChange),
+                Component::label(status)
+            ]);
+        }
+
+        fnc sourceCode() -> String
+        {
+            return r#"// App state:
+var pickedFile: String;
+
+// Render:
+Component::vbox([
+    Component::fileUpload(fn(v: String) { app.pickedFile = v; }),
+    Component::label(app.pickedFile == "" ? "No file selected." : ("Picked: " + app.pickedFile))
+]);"#;
+        }
+    }
+}

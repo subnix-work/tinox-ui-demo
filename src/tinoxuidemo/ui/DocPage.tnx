@@ -1,0 +1,24 @@
+import tinox.core.ui;
+import tinoxuidemo.ui.CodeBlock;
+
+namespace tinoxuidemo.ui
+{
+    // Shared chrome every component page renders through: title,
+    // description, a live demo, and its source code -- so every one of the
+    // 25 page classes in tinoxuidemo.pages only has to supply those four
+    // pieces, never repeat this layout.
+    class DocPage
+    {
+        fnc render(title: String, description: String, demo: Component, sourceCode: String) -> Component
+        {
+            return Component::vbox([
+                Component::heading(title, 1),
+                Component::label(description),
+                Component::heading("Live Demo", 3),
+                demo,
+                Component::heading("Source", 3),
+                CodeBlock::render(sourceCode)
+            ]);
+        }
+    }
+}

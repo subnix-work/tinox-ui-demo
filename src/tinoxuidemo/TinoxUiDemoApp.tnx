@@ -1,0 +1,376 @@
+import tinox.core.ui;
+import tinox.core.websocket;
+import tinox.core.http_server;
+
+import tinoxuidemo.ui.Sidebar;
+import tinoxuidemo.ui.DocPage;
+
+import tinoxuidemo.pages.HeadingPage;
+import tinoxuidemo.pages.LabelPage;
+import tinoxuidemo.pages.SpacerPage;
+import tinoxuidemo.pages.VBoxPage;
+import tinoxuidemo.pages.HBoxPage;
+import tinoxuidemo.pages.ButtonPage;
+import tinoxuidemo.pages.LinkPage;
+import tinoxuidemo.pages.TextFieldPage;
+import tinoxuidemo.pages.TextAreaPage;
+import tinoxuidemo.pages.NumberFieldPage;
+import tinoxuidemo.pages.IntFieldPage;
+import tinoxuidemo.pages.CheckboxPage;
+import tinoxuidemo.pages.RadioGroupPage;
+import tinoxuidemo.pages.DropdownPage;
+import tinoxuidemo.pages.DatePickerPage;
+import tinoxuidemo.pages.FileUploadPage;
+import tinoxuidemo.pages.ProgressBarPage;
+import tinoxuidemo.pages.ImagePage;
+import tinoxuidemo.pages.NotificationPage;
+import tinoxuidemo.pages.DataGridPage;
+import tinoxuidemo.pages.TabsPage;
+import tinoxuidemo.pages.DialogPage;
+import tinoxuidemo.pages.AccordionPage;
+import tinoxuidemo.pages.JsComponentPage;
+import tinoxuidemo.pages.HtmlPage;
+import tinoxuidemo.pages.PasswordFieldPage;
+import tinoxuidemo.pages.EmailFieldPage;
+import tinoxuidemo.pages.TimePickerPage;
+import tinoxuidemo.pages.DateTimePickerPage;
+import tinoxuidemo.pages.SliderPage;
+import tinoxuidemo.pages.ComboBoxPage;
+import tinoxuidemo.pages.CheckboxGroupPage;
+import tinoxuidemo.pages.SplitLayoutPage;
+import tinoxuidemo.pages.AvatarPage;
+import tinoxuidemo.pages.BadgePage;
+import tinoxuidemo.pages.CardPage;
+import tinoxuidemo.pages.DetailsPage;
+import tinoxuidemo.pages.ConfirmDialogPage;
+import tinoxuidemo.pages.BreadcrumbPage;
+import tinoxuidemo.pages.MenuBarPage;
+import tinoxuidemo.pages.TooltipPage;
+
+namespace tinoxuidemo
+{
+    // Orchestrator only, same shape as petclinic.ui.PetClinicApp: all
+    // mutable state lives here as flat fields (the @TinoxUIApp model
+    // allows nothing else), every page's actual rendering is delegated to
+    // a small class in tinoxuidemo.pages, wrapped in the shared
+    // tinoxuidemo.ui.DocPage chrome. Navigation is plain app-level state
+    // (activePage), same proven pattern as examples/tinox_ui_routed_demo
+    // and petclinic.ui.PetClinicApp.
+    @TinoxUIApp(8480, 8481)
+    class TinoxUiDemoApp
+    {
+        var initialized: Bool;
+        var activePage: String;
+
+        var buttonClicks: Int64;
+        var linkClicks: Int64;
+        var textFieldValue: String;
+        var textAreaValue: String;
+        var numberFieldValue: Float64;
+        var intFieldValue: Int64;
+        var checkboxChecked: Bool;
+        var radioSelected: String;
+        var dropdownSelected: String;
+        var datePickerValue: String;
+        var fileUploadName: String;
+        var progressValue: Float64;
+        var notificationKind: String;
+        var tabsActiveIndex: Int64;
+        var dialogOpen: Bool;
+
+        var passwordFieldValue: String;
+        var emailFieldValue: String;
+        var timePickerValue: String;
+        var dateTimePickerValue: String;
+        var sliderValue: Float64;
+        var comboBoxValue: String;
+        var checkboxGroupSelected: List<String>;
+        var confirmDialogOpen: Bool;
+        var breadcrumbClicks: Int64;
+        var menuBarLastSelection: String;
+
+        @View
+        fn render() -> Component
+        {
+            if (!this.initialized)
+            {
+                this.activePage = "overview";
+                this.textFieldValue = "";
+                this.textAreaValue = "";
+                this.radioSelected = "Red";
+                this.dropdownSelected = "Cat";
+                this.datePickerValue = "2026-01-01";
+                this.fileUploadName = "";
+                this.notificationKind = "info";
+                this.passwordFieldValue = "";
+                this.emailFieldValue = "";
+                this.timePickerValue = "09:00";
+                this.dateTimePickerValue = "2026-09-11T09:00";
+                this.comboBoxValue = "";
+                this.checkboxGroupSelected = [];
+                this.menuBarLastSelection = "(none yet)";
+                this.initialized = true;
+            }
+
+            let app: TinoxUiDemoApp = this;
+            let sidebar: Component = Sidebar::render(this.activePage, fn(id: String) { app.activePage = id; });
+            let content: Component = this.pageContent().withStyle("flex:1;min-width:0;");
+            // tinox.core.ui's shared shell template caps #tinox-ui-root at
+            // max-width:48rem/centered -- the right default for a narrow,
+            // single-column app, but this demo's sidebar+content layout
+            // needs the full viewport. No per-app shell option exists (see
+            // Assets::shellHtmlTemplate's own doc comment), so this raw
+            // <style> override is the documented escape hatch: it applies
+            // globally regardless of where in the tree it's mounted.
+            let fullWidthOverride: Component = Component::html(
+                "<style>#tinox-ui-root{max-width:none;width:100%;margin:0;}</style>"
+            );
+            return Component::vbox([fullWidthOverride, Component::hbox([sidebar, content])]);
+        }
+
+        fn pageContent() -> Component
+        {
+            let app: TinoxUiDemoApp = this;
+
+            if (this.activePage == "heading") { return DocPage::render(HeadingPage.title(), HeadingPage.description(), HeadingPage.demo(), HeadingPage.sourceCode()); }
+            if (this.activePage == "label") { return DocPage::render(LabelPage.title(), LabelPage.description(), LabelPage.demo(), LabelPage.sourceCode()); }
+            if (this.activePage == "spacer") { return DocPage::render(SpacerPage.title(), SpacerPage.description(), SpacerPage.demo(), SpacerPage.sourceCode()); }
+            if (this.activePage == "vbox") { return DocPage::render(VBoxPage.title(), VBoxPage.description(), VBoxPage.demo(), VBoxPage.sourceCode()); }
+            if (this.activePage == "hbox") { return DocPage::render(HBoxPage.title(), HBoxPage.description(), HBoxPage.demo(), HBoxPage.sourceCode()); }
+
+            if (this.activePage == "button")
+            {
+                return DocPage::render(
+                    ButtonPage.title(), ButtonPage.description(),
+                    ButtonPage.demo(this.buttonClicks, fn(v: String) { app.buttonClicks = app.buttonClicks + 1; }),
+                    ButtonPage.sourceCode()
+                );
+            }
+            if (this.activePage == "link")
+            {
+                return DocPage::render(
+                    LinkPage.title(), LinkPage.description(),
+                    LinkPage.demo(this.linkClicks, fn(v: String) { app.linkClicks = app.linkClicks + 1; }),
+                    LinkPage.sourceCode()
+                );
+            }
+
+            if (this.activePage == "textfield")
+            {
+                return DocPage::render(
+                    TextFieldPage.title(), TextFieldPage.description(),
+                    TextFieldPage.demo(this.textFieldValue, fn(v: String) { app.textFieldValue = v; }),
+                    TextFieldPage.sourceCode()
+                );
+            }
+            if (this.activePage == "textarea")
+            {
+                return DocPage::render(
+                    TextAreaPage.title(), TextAreaPage.description(),
+                    TextAreaPage.demo(this.textAreaValue, fn(v: String) { app.textAreaValue = v; }),
+                    TextAreaPage.sourceCode()
+                );
+            }
+            if (this.activePage == "numberfield")
+            {
+                return DocPage::render(
+                    NumberFieldPage.title(), NumberFieldPage.description(),
+                    NumberFieldPage.demo(this.numberFieldValue, fn(v: Float64) { app.numberFieldValue = v; }),
+                    NumberFieldPage.sourceCode()
+                );
+            }
+            if (this.activePage == "intfield")
+            {
+                return DocPage::render(
+                    IntFieldPage.title(), IntFieldPage.description(),
+                    IntFieldPage.demo(this.intFieldValue, fn(v: Int64) { app.intFieldValue = v; }),
+                    IntFieldPage.sourceCode()
+                );
+            }
+            if (this.activePage == "checkbox")
+            {
+                return DocPage::render(
+                    CheckboxPage.title(), CheckboxPage.description(),
+                    CheckboxPage.demo(this.checkboxChecked, fn(v: String) { app.checkboxChecked = (v == "true"); }),
+                    CheckboxPage.sourceCode()
+                );
+            }
+            if (this.activePage == "radiogroup")
+            {
+                return DocPage::render(
+                    RadioGroupPage.title(), RadioGroupPage.description(),
+                    RadioGroupPage.demo(this.radioSelected, fn(v: String) { app.radioSelected = v; }),
+                    RadioGroupPage.sourceCode()
+                );
+            }
+            if (this.activePage == "dropdown")
+            {
+                return DocPage::render(
+                    DropdownPage.title(), DropdownPage.description(),
+                    DropdownPage.demo(this.dropdownSelected, fn(v: String) { app.dropdownSelected = v; }),
+                    DropdownPage.sourceCode()
+                );
+            }
+            if (this.activePage == "datepicker")
+            {
+                return DocPage::render(
+                    DatePickerPage.title(), DatePickerPage.description(),
+                    DatePickerPage.demo(this.datePickerValue, fn(v: String) { app.datePickerValue = v; }),
+                    DatePickerPage.sourceCode()
+                );
+            }
+            if (this.activePage == "fileupload")
+            {
+                return DocPage::render(
+                    FileUploadPage.title(), FileUploadPage.description(),
+                    FileUploadPage.demo(this.fileUploadName, fn(v: String) { app.fileUploadName = v; }),
+                    FileUploadPage.sourceCode()
+                );
+            }
+
+            if (this.activePage == "progressbar")
+            {
+                return DocPage::render(
+                    ProgressBarPage.title(), ProgressBarPage.description(),
+                    ProgressBarPage.demo(this.progressValue, fn(v: Float64) { app.progressValue = v; }),
+                    ProgressBarPage.sourceCode()
+                );
+            }
+            if (this.activePage == "image") { return DocPage::render(ImagePage.title(), ImagePage.description(), ImagePage.demo(), ImagePage.sourceCode()); }
+            if (this.activePage == "notification")
+            {
+                return DocPage::render(
+                    NotificationPage.title(), NotificationPage.description(),
+                    NotificationPage.demo(this.notificationKind, fn(v: String) { app.notificationKind = v; }),
+                    NotificationPage.sourceCode()
+                );
+            }
+            if (this.activePage == "datagrid") { return DocPage::render(DataGridPage.title(), DataGridPage.description(), DataGridPage.demo(), DataGridPage.sourceCode()); }
+
+            if (this.activePage == "tabs")
+            {
+                return DocPage::render(
+                    TabsPage.title(), TabsPage.description(),
+                    TabsPage.demo(this.tabsActiveIndex, fn(v: String) { app.tabsActiveIndex = v.toInt(); }),
+                    TabsPage.sourceCode()
+                );
+            }
+            if (this.activePage == "dialog")
+            {
+                return DocPage::render(
+                    DialogPage.title(), DialogPage.description(),
+                    DialogPage.demo(this.dialogOpen, fn(v: String) { app.dialogOpen = true; }, fn(v: String) { app.dialogOpen = false; }),
+                    DialogPage.sourceCode()
+                );
+            }
+            if (this.activePage == "accordion") { return DocPage::render(AccordionPage.title(), AccordionPage.description(), AccordionPage.demo(), AccordionPage.sourceCode()); }
+
+            if (this.activePage == "jscomponent") { return DocPage::render(JsComponentPage.title(), JsComponentPage.description(), JsComponentPage.demo(), JsComponentPage.sourceCode()); }
+            if (this.activePage == "html") { return DocPage::render(HtmlPage.title(), HtmlPage.description(), HtmlPage.demo(), HtmlPage.sourceCode()); }
+            if (this.activePage == "tooltip") { return DocPage::render(TooltipPage.title(), TooltipPage.description(), TooltipPage.demo(), TooltipPage.sourceCode()); }
+
+            // --- Phase 6 (Vaadin-comparison gap-fill) pages ---
+            if (this.activePage == "passwordfield")
+            {
+                return DocPage::render(
+                    PasswordFieldPage.title(), PasswordFieldPage.description(),
+                    PasswordFieldPage.demo(this.passwordFieldValue, fn(v: String) { app.passwordFieldValue = v; }),
+                    PasswordFieldPage.sourceCode()
+                );
+            }
+            if (this.activePage == "emailfield")
+            {
+                return DocPage::render(
+                    EmailFieldPage.title(), EmailFieldPage.description(),
+                    EmailFieldPage.demo(this.emailFieldValue, fn(v: String) { app.emailFieldValue = v; }),
+                    EmailFieldPage.sourceCode()
+                );
+            }
+            if (this.activePage == "timepicker")
+            {
+                return DocPage::render(
+                    TimePickerPage.title(), TimePickerPage.description(),
+                    TimePickerPage.demo(this.timePickerValue, fn(v: String) { app.timePickerValue = v; }),
+                    TimePickerPage.sourceCode()
+                );
+            }
+            if (this.activePage == "datetimepicker")
+            {
+                return DocPage::render(
+                    DateTimePickerPage.title(), DateTimePickerPage.description(),
+                    DateTimePickerPage.demo(this.dateTimePickerValue, fn(v: String) { app.dateTimePickerValue = v; }),
+                    DateTimePickerPage.sourceCode()
+                );
+            }
+            if (this.activePage == "slider")
+            {
+                return DocPage::render(
+                    SliderPage.title(), SliderPage.description(),
+                    SliderPage.demo(this.sliderValue, fn(v: Float64) { app.sliderValue = v; }),
+                    SliderPage.sourceCode()
+                );
+            }
+            if (this.activePage == "combobox")
+            {
+                return DocPage::render(
+                    ComboBoxPage.title(), ComboBoxPage.description(),
+                    ComboBoxPage.demo(this.comboBoxValue, fn(v: String) { app.comboBoxValue = v; }),
+                    ComboBoxPage.sourceCode()
+                );
+            }
+            if (this.activePage == "checkboxgroup")
+            {
+                return DocPage::render(
+                    CheckboxGroupPage.title(), CheckboxGroupPage.description(),
+                    CheckboxGroupPage.demo(this.checkboxGroupSelected, fn(v: String) { app.checkboxGroupSelected = v.split("|"); }),
+                    CheckboxGroupPage.sourceCode()
+                );
+            }
+            if (this.activePage == "splitlayout") { return DocPage::render(SplitLayoutPage.title(), SplitLayoutPage.description(), SplitLayoutPage.demo(), SplitLayoutPage.sourceCode()); }
+            if (this.activePage == "avatar") { return DocPage::render(AvatarPage.title(), AvatarPage.description(), AvatarPage.demo(), AvatarPage.sourceCode()); }
+            if (this.activePage == "badge") { return DocPage::render(BadgePage.title(), BadgePage.description(), BadgePage.demo(), BadgePage.sourceCode()); }
+            if (this.activePage == "card") { return DocPage::render(CardPage.title(), CardPage.description(), CardPage.demo(), CardPage.sourceCode()); }
+            if (this.activePage == "details") { return DocPage::render(DetailsPage.title(), DetailsPage.description(), DetailsPage.demo(), DetailsPage.sourceCode()); }
+            if (this.activePage == "confirmdialog")
+            {
+                return DocPage::render(
+                    ConfirmDialogPage.title(), ConfirmDialogPage.description(),
+                    ConfirmDialogPage.demo(
+                        this.confirmDialogOpen,
+                        fn(v: String) { app.confirmDialogOpen = true; },
+                        fn(v: String) { app.confirmDialogOpen = false; },
+                        fn(v: String) { app.confirmDialogOpen = false; }
+                    ),
+                    ConfirmDialogPage.sourceCode()
+                );
+            }
+            if (this.activePage == "breadcrumb")
+            {
+                return DocPage::render(
+                    BreadcrumbPage.title(), BreadcrumbPage.description(),
+                    BreadcrumbPage.demo(this.breadcrumbClicks, fn(v: String) { app.breadcrumbClicks = app.breadcrumbClicks + 1; }),
+                    BreadcrumbPage.sourceCode()
+                );
+            }
+            if (this.activePage == "menubar")
+            {
+                return DocPage::render(
+                    MenuBarPage.title(), MenuBarPage.description(),
+                    MenuBarPage.demo(this.menuBarLastSelection, fn(v: String) { app.menuBarLastSelection = v; }),
+                    MenuBarPage.sourceCode()
+                );
+            }
+
+            return this.overviewPage();
+        }
+
+        fn overviewPage() -> Component
+        {
+            return Component::vbox([
+                Component::heading("Tinox-UI Component Gallery", 1),
+                Component::label("Pick a component from the sidebar to see it live, with its own source code."),
+                Component::label("25 widgets across 6 categories -- everything tinox.core.ui currently offers.")
+            ]);
+        }
+    }
+}

@@ -1,0 +1,30 @@
+import tinox.core.ui;
+
+namespace tinoxuidemo.pages
+{
+    class AvatarPage
+    {
+        fnc title() -> String { return "Avatar"; }
+
+        fnc description() -> String
+        {
+            return "Component::avatar(name, imageUrl) renders a circular avatar -- an image if imageUrl is set, otherwise up to two initials derived from name. A pure server-side composition of image()/label()/withStyle(), no new client-side rendering.";
+        }
+
+        fnc demo() -> Component
+        {
+            return Component::hbox([
+                Component::avatar("Ada Lovelace", ""),
+                Component::avatar("Grace Hopper", "https://placehold.co/64x64/png?text=GH")
+            ]);
+        }
+
+        fnc sourceCode() -> String
+        {
+            return r#"Component::hbox([
+    Component::avatar("Ada Lovelace", ""),
+    Component::avatar("Grace Hopper", "https://placehold.co/64x64/png?text=GH")
+]);"#;
+        }
+    }
+}

@@ -1,0 +1,39 @@
+import tinox.core.ui;
+import tinoxuidemo.ui.CodeBlock;
+
+namespace tinoxuidemo.pages
+{
+    class JsComponentPage
+    {
+        fnc title() -> String { return "JsComponent"; }
+
+        fnc description() -> String
+        {
+            return "Component::jsComponent(tag, moduleUrl, props, onEvent) wraps a real custom element (a Vaadin-@Tag/@JsModule equivalent). Meta example: the syntax-highlighted code viewer used on every page of this gallery IS a JsComponent -- its own source is shown below, rendered by itself.";
+        }
+
+        fnc demo() -> Component
+        {
+            return CodeBlock::render(r#"customElements.define("tinox-code", class extends HTMLElement {
+  connectedCallback() { this.renderCode(); }
+  renderCode() {
+    var pre = document.createElement("pre");
+    pre.textContent = this.getAttribute("code");
+    this.appendChild(pre);
+  }
+});"#);
+        }
+
+        fnc sourceCode() -> String
+        {
+            return r#"// tinoxuidemo.ui.CodeBlock:
+let props: Map<String, String> = Map::new();
+props.insert("code", sourceCode);
+Component::jsComponent("tinox-code", ":8482/codeblock.js", props, fn(v: String) { });
+
+// assets/codeblock.js defines the actual <tinox-code> custom element --
+// served by a small companion HttpServer since @TinoxUIApp's own HTTP
+// shell can't take extra routes (see src/Main.tnx)."#;
+        }
+    }
+}

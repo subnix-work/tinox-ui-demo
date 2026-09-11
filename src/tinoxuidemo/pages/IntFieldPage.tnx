@@ -1,0 +1,34 @@
+import tinox.core.ui;
+
+namespace tinoxuidemo.pages
+{
+    class IntFieldPage
+    {
+        fnc title() -> String { return "IntField"; }
+
+        fnc description() -> String
+        {
+            return "Component::intField(value, onChange) is the Int64 counterpart of numberField -- e.g. for a quantity stepper.";
+        }
+
+        fnc demo(value: Int64, onChange: fnc(Int64) -> Nothing) -> Component
+        {
+            return Component::vbox([
+                Component::intField(value, onChange),
+                Component::label("Value: " + value.toString())
+            ]);
+        }
+
+        fnc sourceCode() -> String
+        {
+            return r#"// App state:
+var count: Int64;
+
+// Render:
+Component::vbox([
+    Component::intField(app.count, fn(v: Int64) { app.count = v; }),
+    Component::label("Value: " + app.count.toString())
+]);"#;
+        }
+    }
+}

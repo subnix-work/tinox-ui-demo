@@ -1,0 +1,34 @@
+import tinox.core.ui;
+
+namespace tinoxuidemo.pages
+{
+    class NumberFieldPage
+    {
+        fnc title() -> String { return "NumberField"; }
+
+        fnc description() -> String
+        {
+            return "Component::numberField(value, onChange) wraps a native number input with server-side Float64<->String conversion, so the app deals in real numbers.";
+        }
+
+        fnc demo(value: Float64, onChange: fnc(Float64) -> Nothing) -> Component
+        {
+            return Component::vbox([
+                Component::numberField(value, onChange),
+                Component::label("Value: " + value.toString())
+            ]);
+        }
+
+        fnc sourceCode() -> String
+        {
+            return r#"// App state:
+var quantity: Float64;
+
+// Render:
+Component::vbox([
+    Component::numberField(app.quantity, fn(v: Float64) { app.quantity = v; }),
+    Component::label("Value: " + app.quantity.toString())
+]);"#;
+        }
+    }
+}

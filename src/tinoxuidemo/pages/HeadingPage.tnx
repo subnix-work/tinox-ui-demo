@@ -1,0 +1,38 @@
+import tinox.core.ui;
+
+namespace tinoxuidemo.pages
+{
+    class HeadingPage
+    {
+        fnc title() -> String { return "Heading"; }
+
+        fnc description() -> String
+        {
+            return "Component::heading(text, level) renders an h1..h6 element. level (1-6) is clamped client-side to that range.";
+        }
+
+        fnc demo() -> Component
+        {
+            return Component::vbox([
+                Component::heading("Heading level 1", 1),
+                Component::heading("Heading level 2", 2),
+                Component::heading("Heading level 3", 3),
+                Component::heading("Heading level 4", 4),
+                Component::heading("Heading level 5", 5),
+                Component::heading("Heading level 6", 6)
+            ]);
+        }
+
+        fnc sourceCode() -> String
+        {
+            return r#"Component::vbox([
+    Component::heading("Heading level 1", 1),
+    Component::heading("Heading level 2", 2),
+    Component::heading("Heading level 3", 3),
+    Component::heading("Heading level 4", 4),
+    Component::heading("Heading level 5", 5),
+    Component::heading("Heading level 6", 6)
+]);"#;
+        }
+    }
+}

@@ -1,0 +1,18 @@
+import tinox.core.ui;
+
+namespace tinoxuidemo.ui
+{
+    // Wraps the <tinox-code> custom element (assets/codeblock.js, served by
+    // the companion asset server in Main.tnx) as a typed, reusable widget --
+    // the Vaadin-@JsModule-equivalent pattern Component::jsComponent's own
+    // doc comment describes.
+    class CodeBlock
+    {
+        fnc render(code: String) -> Component
+        {
+            let props: Map<String, String> = Map::new();
+            props.insert("code", code);
+            return Component::jsComponent("tinox-code", ":8482/codeblock.js", props, fn(v: String) { });
+        }
+    }
+}
