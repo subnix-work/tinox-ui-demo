@@ -1,0 +1,24 @@
+import tinox.core.ui;
+
+namespace tinoxuidemo.pages
+{
+    class HtmlPage
+    {
+        fnc title() -> String { return "Html (raw)"; }
+
+        fnc description() -> String
+        {
+            return "Component::html(rawHtml) is the escape hatch for anything the widget set doesn't cover -- the raw HTML string is rendered as-is, client-side.";
+        }
+
+        fnc demo() -> Component
+        {
+            return Component::html("<p>Raw <b>bold</b>, <i>italic</i> and a <a href='https://tinox-lang.de'>link</a> via Component::html.</p>");
+        }
+
+        fnc sourceCode() -> String
+        {
+            return r#"Component::html("<p>Raw <b>bold</b>, <i>italic</i> and a <a href='https://tinox-lang.de'>link</a> via Component::html.</p>");"#;
+        }
+    }
+}

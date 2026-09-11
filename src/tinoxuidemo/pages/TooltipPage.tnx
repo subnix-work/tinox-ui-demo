@@ -1,0 +1,24 @@
+import tinox.core.ui;
+
+namespace tinoxuidemo.pages
+{
+    class TooltipPage
+    {
+        fnc title() -> String { return "Tooltip (withTooltip)"; }
+
+        fnc description() -> String
+        {
+            return "withTooltip(text) is a chainable method (like withStyle) available on ANY component -- sets a native title-attribute tooltip, shown by the browser on hover. Hover over the button below.";
+        }
+
+        fnc demo() -> Component
+        {
+            return Component::button("Save", fn(v: String) { }).withTooltip("Saves the current form to the database.");
+        }
+
+        fnc sourceCode() -> String
+        {
+            return r#"Component::button("Save", onSave).withTooltip("Saves the current form to the database.");"#;
+        }
+    }
+}

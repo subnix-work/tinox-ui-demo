@@ -1,0 +1,48 @@
+import tinox.core.ui;
+
+namespace tinoxuidemo.pages
+{
+    class FileUploadPage
+    {
+        fnc title() -> String { return "FileUpload"; }
+
+        fnc description() -> String
+        {
+            return "Component::fileUpload(uploadUrl, showProgress, onChange) really uploads the picked file's bytes (base64 over an app-provided companion HttpServer route) and can show an inline percent + estimated-time-remaining readout, driven by the browser's real upload progress events -- toggle it below.";
+        }
+
+        fnc demo(fileName: String, showProgress: Bool, onChange: fnc(String) -> Nothing, onToggleProgress: fnc(String) -> Nothing) -> Component
+        {
+            var status: String = "No file selected.";
+            if (fileName != "")
+            {
+                status = "Picked: " + fileName;
+            }
+            return Component::vbox([
+                Component::hbox([
+                    Component::checkbox(showProgress, onToggleProgress),
+                    Component::label("Show upload progress (%/ETA)")
+                ]),
+                Component::fileUpload(":8482/upload", showProgress, onChange),
+                Component::label(status)
+            ]);
+        }
+
+        fnc sourceCode() -> String
+        {
+            return r#"// App state:
+var pickedFile: String;
+var showProgress: Bool;
+
+// Render:
+Component::vbox([
+    Component::hbox([
+        Component::checkbox(app.showProgress, fn(v: String) { app.showProgress = (v == "true"); }),
+        Component::label("Show upload progress (%/ETA)")
+    ]),
+    Component::fileUpload(":8482/upload", app.showProgress, fn(v: String) { app.pickedFile = v; }),
+    Component::label(app.pickedFile == "" ? "No file selected." : ("Picked: " + app.pickedFile))
+]);"#;
+        }
+    }
+}

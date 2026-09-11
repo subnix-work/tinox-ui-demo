@@ -1,0 +1,49 @@
+import tinox.core.ui;
+import tinoxuidemo.catalog.CatalogEntry;
+import tinoxuidemo.catalog.ComponentCatalog;
+
+namespace tinoxuidemo.ui
+{
+    class Sidebar
+    {
+        fnc render(activeId: String, onSelect: fnc(String) -> Nothing) -> Component
+        {
+            let entries: List<CatalogEntry> = ComponentCatalog.all();
+            let categories: List<String> = ComponentCatalog.categories();
+
+            var sections: List<Component> = [
+                Component::heading("Tinox-UI Gallery", 2),
+                Component::link("Overview", "overview", onSelect).withStyle("display:block;padding:4px 0;font-weight:600;")
+            ];
+
+            var ci: Int64 = 0;
+            while ci < categories.len()
+            {
+                let category: String = categories[ci];
+                var links: List<Component> = [Component::label(category).withStyle("font-weight:700;margin-top:14px;display:block;")];
+
+                var ei: Int64 = 0;
+                while ei < entries.len()
+                {
+                    let entry: CatalogEntry = entries[ei];
+                    if (entry.category == category)
+                    {
+                        let entryId: String = entry.id;
+                        var style: String = "display:block;padding:3px 0;";
+                        if (entry.id == activeId)
+                        {
+                            style = "display:block;padding:3px 0;font-weight:700;color:#22d3ee;";
+                        }
+                        links.push(Component::link(entry.label, entryId, fn(v: String) { onSelect(entryId); }).withStyle(style));
+                    }
+                    ei = ei + 1;
+                }
+
+                sections.push(Component::vbox(links));
+                ci = ci + 1;
+            }
+
+            return Component::vbox(sections).withStyle("min-width:220px;");
+        }
+    }
+}

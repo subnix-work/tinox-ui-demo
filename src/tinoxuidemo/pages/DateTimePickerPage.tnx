@@ -1,0 +1,34 @@
+import tinox.core.ui;
+
+namespace tinoxuidemo.pages
+{
+    class DateTimePickerPage
+    {
+        fnc title() -> String { return "DateTimePicker"; }
+
+        fnc description() -> String
+        {
+            return "Component::dateTimePicker(value, onChange) binds a native <input type=\"datetime-local\">. value/onChange use \"YYYY-MM-DDTHH:MM\" strings.";
+        }
+
+        fnc demo(value: String, onChange: fnc(String) -> Nothing) -> Component
+        {
+            return Component::vbox([
+                Component::dateTimePicker(value, onChange),
+                Component::label("Value: " + value)
+            ]);
+        }
+
+        fnc sourceCode() -> String
+        {
+            return r#"// App state:
+var meetingAt: String;   // "YYYY-MM-DDTHH:MM"
+
+// Render:
+Component::vbox([
+    Component::dateTimePicker(app.meetingAt, fn(v: String) { app.meetingAt = v; }),
+    Component::label("Value: " + app.meetingAt)
+]);"#;
+        }
+    }
+}

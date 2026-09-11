@@ -1,0 +1,34 @@
+import tinox.core.ui;
+
+namespace tinoxuidemo.pages
+{
+    class TimePickerPage
+    {
+        fnc title() -> String { return "TimePicker"; }
+
+        fnc description() -> String
+        {
+            return "Component::timePicker(value, onChange) binds a native <input type=\"time\">. value/onChange use \"HH:MM\" strings.";
+        }
+
+        fnc demo(value: String, onChange: fnc(String) -> Nothing) -> Component
+        {
+            return Component::vbox([
+                Component::timePicker(value, onChange),
+                Component::label("Value: " + value)
+            ]);
+        }
+
+        fnc sourceCode() -> String
+        {
+            return r#"// App state:
+var appointmentTime: String;   // "HH:MM"
+
+// Render:
+Component::vbox([
+    Component::timePicker(app.appointmentTime, fn(v: String) { app.appointmentTime = v; }),
+    Component::label("Value: " + app.appointmentTime)
+]);"#;
+        }
+    }
+}

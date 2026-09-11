@@ -1,0 +1,36 @@
+import tinox.core.ui;
+
+namespace tinoxuidemo.pages
+{
+    class LinkPage
+    {
+        fnc title() -> String { return "Link"; }
+
+        fnc description() -> String
+        {
+            return "Component::link(text, path, onNavigate) is a client-side (pushState-based) navigation link: clicking it reports the target path back through onNavigate. This gallery's own sidebar is built entirely out of Links.";
+        }
+
+        fnc demo(clicks: Int64, onClick: fnc(String) -> Nothing) -> Component
+        {
+            return Component::vbox([
+                Component::link("Click this link", "/demo-target", onClick),
+                Component::label("Navigated " + clicks.toString() + " time(s).")
+            ]);
+        }
+
+        fnc sourceCode() -> String
+        {
+            return r#"// App state:
+var navCount: Int64;
+
+// Render:
+Component::vbox([
+    Component::link("Click this link", "/demo-target", fn(path: String) {
+        app.navCount = app.navCount + 1;
+    }),
+    Component::label("Navigated " + app.navCount.toString() + " time(s).")
+]);"#;
+        }
+    }
+}

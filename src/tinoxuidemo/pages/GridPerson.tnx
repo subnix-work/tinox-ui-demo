@@ -1,0 +1,11 @@
+namespace tinoxuidemo.pages
+{
+    // Sample row type for DataGridPage -- DataGrid<T>/GridColumn<T> work
+    // against any class, no special base type required.
+    class GridPerson
+    {
+        var name: String;
+        var role: String;
+        var active: Bool;
+    }
+}

@@ -1,0 +1,60 @@
+import tinox.core.ui;
+import tinoxuidemo.pages.GridPerson;
+
+namespace tinoxuidemo.pages
+{
+    class DataGridPage
+    {
+        fnc title() -> String { return "DataGrid"; }
+
+        fnc description() -> String
+        {
+            return "DataGrid::of(items, columns) turns a List<T> into a table. GridColumn::of(header, fn) is a plain-text column; GridColumn::ofComponent(header, fn) renders a rich Component per cell -- here, a colored status pill.";
+        }
+
+        fnc demo() -> Component
+        {
+            let people: List<GridPerson> = [
+                GridPerson { name: "Ada", role: "Engineer", active: true },
+                GridPerson { name: "Grace", role: "Admiral", active: true },
+                GridPerson { name: "Alan", role: "Researcher", active: false }
+            ];
+
+            let nameCol: GridColumn<GridPerson> = GridColumn::of("Name", fn(p: GridPerson) { return p.name; });
+            let roleCol: GridColumn<GridPerson> = GridColumn::of("Role", fn(p: GridPerson) { return p.role; });
+            let statusCol: GridColumn<GridPerson> = GridColumn::ofComponent("Status", fn(p: GridPerson) {
+                let kind: String = p.active ? "success" : "info";
+                let text: String = p.active ? "Active" : "Inactive";
+                return Component::notification(text, kind);
+            });
+            let columns: List<GridColumn<GridPerson>> = [nameCol, roleCol, statusCol];
+            return DataGrid::of(people, columns);
+        }
+
+        fnc sourceCode() -> String
+        {
+            return r#"class GridPerson
+{
+    var name: String;
+    var role: String;
+    var active: Bool;
+}
+
+let people: List<GridPerson> = [
+    GridPerson { name: "Ada", role: "Engineer", active: true },
+    GridPerson { name: "Grace", role: "Admiral", active: true },
+    GridPerson { name: "Alan", role: "Researcher", active: false }
+];
+
+let nameCol: GridColumn<GridPerson> = GridColumn::of("Name", fn(p: GridPerson) { return p.name; });
+let roleCol: GridColumn<GridPerson> = GridColumn::of("Role", fn(p: GridPerson) { return p.role; });
+let statusCol: GridColumn<GridPerson> = GridColumn::ofComponent("Status", fn(p: GridPerson) {
+    let kind: String = p.active ? "success" : "info";
+    let text: String = p.active ? "Active" : "Inactive";
+    return Component::notification(text, kind);
+});
+
+DataGrid::of(people, [nameCol, roleCol, statusCol]);"#;
+        }
+    }
+}

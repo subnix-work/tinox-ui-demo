@@ -1,0 +1,31 @@
+import tinox.core.ui;
+
+namespace tinoxuidemo.pages
+{
+    class LabelPage
+    {
+        fnc title() -> String { return "Label"; }
+
+        fnc description() -> String
+        {
+            return "Component::label(text) renders a plain text element -- the workhorse widget for any static text.";
+        }
+
+        fnc demo() -> Component
+        {
+            return Component::vbox([
+                Component::label("A plain label."),
+                Component::label("Labels can be styled inline via .withStyle(css).").withStyle("color:#94a3b8;")
+            ]);
+        }
+
+        fnc sourceCode() -> String
+        {
+            return r#"Component::vbox([
+    Component::label("A plain label."),
+    Component::label("Labels can be styled inline via .withStyle(css).")
+        .withStyle("color:#94a3b8;")
+]);"#;
+        }
+    }
+}

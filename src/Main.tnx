@@ -1,0 +1,61 @@
+// Start: tinox run              (from inside tinox-ui-demo)
+// Open:  http://localhost:8480/
+import tinox.core.http_server;
+import tinox.core.base64;
+import tinoxuidemo.TinoxUiDemoApp;
+
+class Main
+{
+    // Companion server for everything @TinoxUIApp's own compiler-generated
+    // HTTP shell can't carry itself (it takes no extra routes): the static
+    // codeblock.js module tinoxuidemo.ui.CodeBlock loads via a cross-port
+    // ":8482/codeblock.js" moduleUrl, and the FileUpload demo's upload
+    // endpoint (Component::fileUpload's uploadUrl, same cross-port
+    // convention). CORS is required for both -- a dynamic import() or an
+    // XHR upload across ports is a real cross-origin request either way.
+    fnc main() -> Int32
+    {
+        let assetServer: HttpServer = HttpServer::new(8482);
+        assetServer.get("/codeblock.js", ctx => {
+            let f = open("assets/codeblock.js");
+            let js: String = f.read();
+            f.close();
+            ctx.response.content(js, "application/javascript; charset=utf-8").cors("*");
+        });
+        // Body is ONE CHUNK of the picked file's content as base64 text
+        // (Component::fileUpload's client side splits any file into
+        // fixed-size chunks and POSTs them one at a time -- see its own
+        // doc comment: tinox.core.http_server hard-rejects any body over
+        // 4MB, so a whole multi-hundred-MB/GB file could never fit one
+        // request regardless). Base64::decodeBytes gives the real
+        // per-chunk byte count without ever materializing the decoded
+        // bytes as a Tinox string itself (a Tinox String is a C string
+        // internally -- raw bytes with an embedded NUL would silently
+        // truncate it). Actually persisting the upload to disk
+        // byte-for-byte would need a byte-array-based file write this
+        // project's io module doesn't have yet -- a real, documented
+        // follow-up, not silently skipped.
+        assetServer.post("/upload", ctx => {
+            let filename: String = ctx.request.getQuery("filename");
+            let chunkIndex: String = ctx.request.getQuery("chunkIndex");
+            let totalChunks: String = ctx.request.getQuery("totalChunks");
+            let bytes: List<Int64> = Base64::decodeBytes(ctx.request.body);
+            ctx.response.text(
+                "chunk " + (chunkIndex.toInt() + 1).toString() + "/" + totalChunks +
+                " of " + filename + ": " + bytes.len().toString() + " bytes"
+            ).cors("*");
+        });
+        // Answers the browser's CORS preflight: attaching an
+        // xhr.upload.onprogress listener (Component::fileUpload's
+        // showProgress path) disqualifies the real POST from "simple CORS
+        // request" status per the Fetch spec, regardless of headers/body
+        // size -- so the preflight OPTIONS needs its own route with the
+        // same CORS headers, or the browser blocks the real request with
+        // no server-side sign of why.
+        assetServer.options("/upload", ctx => {
+            ctx.response.noContent().cors("*");
+        });
+        assetServer.listen();
+        return 0;
+    }
+}

@@ -1,0 +1,7 @@
+# Build artifacts (regenerate via `tinox build`/`tinox run`/`tinox docker`)
+/tinox-ui-demo
+*.ll
+
+# Tinox package manager: project-local state, regenerate via `tinox install`
+.tinox/
+tinox.lock

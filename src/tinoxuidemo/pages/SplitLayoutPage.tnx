@@ -1,0 +1,42 @@
+import tinox.core.ui;
+
+namespace tinoxuidemo.pages
+{
+    class SplitLayoutPage
+    {
+        fnc title() -> String { return "SplitLayout"; }
+
+        fnc description() -> String
+        {
+            return "Component::splitLayout(first, second, initialSplitPercent) is a resizable two-pane layout. Dragging the divider is entirely client-side -- the server never learns the chosen split position.";
+        }
+
+        fnc demo() -> Component
+        {
+            let left: Component = Component::vbox([
+                Component::heading("Left pane", 4),
+                Component::label("Drag the divider to resize.")
+            ]).withStyle("background:#1e293b;height:100%;");
+            let right: Component = Component::vbox([
+                Component::heading("Right pane", 4),
+                Component::label("Both panes are plain Components.")
+            ]).withStyle("background:#1e293b;height:100%;");
+            return Component::splitLayout(left, right, 40.0);
+        }
+
+        fnc sourceCode() -> String
+        {
+            return r#"let left: Component = Component::vbox([
+    Component::heading("Left pane", 4),
+    Component::label("Drag the divider to resize.")
+]).withStyle("background:#1e293b;height:100%;");
+
+let right: Component = Component::vbox([
+    Component::heading("Right pane", 4),
+    Component::label("Both panes are plain Components.")
+]).withStyle("background:#1e293b;height:100%;");
+
+Component::splitLayout(left, right, 40.0);"#;
+        }
+    }
+}

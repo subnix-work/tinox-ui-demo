@@ -1,0 +1,38 @@
+import tinox.core.ui;
+
+namespace tinoxuidemo.pages
+{
+    class CheckboxGroupPage
+    {
+        fnc title() -> String { return "CheckboxGroup"; }
+
+        fnc description() -> String
+        {
+            return "Component::checkboxGroup(options, selected, onChange) is radioGroup's multi-select counterpart. onChange reports the FULL new selection as a \"|\"-joined string on every toggle.";
+        }
+
+        fnc demo(selected: List<String>, onChange: fnc(String) -> Nothing) -> Component
+        {
+            let options: List<String> = ["Radiology", "Surgery", "Dentistry", "Dermatology"];
+            return Component::vbox([
+                Component::checkboxGroup(options, selected, onChange),
+                Component::label("Selected: " + selected.join(", "))
+            ]);
+        }
+
+        fnc sourceCode() -> String
+        {
+            return r#"// App state:
+var specialties: List<String>;
+
+// Render:
+let options: List<String> = ["Radiology", "Surgery", "Dentistry", "Dermatology"];
+Component::vbox([
+    Component::checkboxGroup(options, app.specialties, fn(v: String) {
+        app.specialties = v.split("|");
+    }),
+    Component::label("Selected: " + app.specialties.join(", "))
+]);"#;
+        }
+    }
+}

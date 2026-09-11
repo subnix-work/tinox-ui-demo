@@ -1,0 +1,10 @@
+# Build order (see Dockerfile for why two steps):
+#   tinox docker           # compiles + packages the binary as tinox-ui-demo:latest
+#   docker compose up --build
+services:
+  tinox-ui-demo:
+    build: .
+    ports:
+      - "8480:8480"
+      - "8481:8481"
+      - "8482:8482"

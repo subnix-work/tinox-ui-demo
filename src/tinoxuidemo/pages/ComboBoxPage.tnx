@@ -1,0 +1,36 @@
+import tinox.core.ui;
+
+namespace tinoxuidemo.pages
+{
+    class ComboBoxPage
+    {
+        fnc title() -> String { return "ComboBox"; }
+
+        fnc description() -> String
+        {
+            return "Component::comboBox(options, value, onChange) is a filterable/searchable dropdown, built on the browser's native <input list> + <datalist> -- start typing to filter, no custom JS needed.";
+        }
+
+        fnc demo(value: String, onChange: fnc(String) -> Nothing) -> Component
+        {
+            let options: List<String> = ["Germany", "France", "Spain", "Italy", "Netherlands", "Belgium", "Austria", "Switzerland"];
+            return Component::vbox([
+                Component::comboBox(options, value, onChange),
+                Component::label("Value: " + value)
+            ]);
+        }
+
+        fnc sourceCode() -> String
+        {
+            return r#"// App state:
+var country: String;
+
+// Render:
+let options: List<String> = ["Germany", "France", "Spain", "Italy", "Netherlands", "Belgium", "Austria", "Switzerland"];
+Component::vbox([
+    Component::comboBox(options, app.country, fn(v: String) { app.country = v; }),
+    Component::label("Value: " + app.country)
+]);"#;
+        }
+    }
+}

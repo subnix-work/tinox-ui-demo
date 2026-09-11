@@ -1,0 +1,32 @@
+import tinox.core.ui;
+
+namespace tinoxuidemo.pages
+{
+    class SpacerPage
+    {
+        fnc title() -> String { return "Spacer"; }
+
+        fnc description() -> String
+        {
+            return "Component::spacer() is a flex-grow div with no text/props of its own -- useful inside an hbox/vbox to push siblings apart.";
+        }
+
+        fnc demo() -> Component
+        {
+            return Component::hbox([
+                Component::button("Left", fn(v: String) { }),
+                Component::spacer(),
+                Component::button("Right", fn(v: String) { })
+            ]);
+        }
+
+        fnc sourceCode() -> String
+        {
+            return r#"Component::hbox([
+    Component::button("Left", fn(v: String) { }),
+    Component::spacer(),
+    Component::button("Right", fn(v: String) { })
+]);"#;
+        }
+    }
+}

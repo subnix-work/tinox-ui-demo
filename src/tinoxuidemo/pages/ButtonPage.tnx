@@ -1,0 +1,34 @@
+import tinox.core.ui;
+
+namespace tinoxuidemo.pages
+{
+    class ButtonPage
+    {
+        fnc title() -> String { return "Button"; }
+
+        fnc description() -> String
+        {
+            return "Component::button(text, onClick) renders a clickable button. onClick is invoked with an always-empty value -- a Button has nothing to report beyond \"it was clicked\".";
+        }
+
+        fnc demo(clicks: Int64, onClick: fnc(String) -> Nothing) -> Component
+        {
+            return Component::vbox([
+                Component::button("Click me", onClick),
+                Component::label("Clicked " + clicks.toString() + " time(s).")
+            ]);
+        }
+
+        fnc sourceCode() -> String
+        {
+            return r#"// App state:
+var clicks: Int64;
+
+// Render:
+Component::vbox([
+    Component::button("Click me", fn(v: String) { app.clicks = app.clicks + 1; }),
+    Component::label("Clicked " + app.clicks.toString() + " time(s).")
+]);"#;
+        }
+    }
+}

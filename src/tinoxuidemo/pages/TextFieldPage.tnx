@@ -1,0 +1,34 @@
+import tinox.core.ui;
+
+namespace tinoxuidemo.pages
+{
+    class TextFieldPage
+    {
+        fnc title() -> String { return "TextField"; }
+
+        fnc description() -> String
+        {
+            return "Component::textField(value, onChange) is a single-line text input, bound to a plain String field.";
+        }
+
+        fnc demo(value: String, onChange: fnc(String) -> Nothing) -> Component
+        {
+            return Component::vbox([
+                Component::textField(value, onChange),
+                Component::label("Value: " + value)
+            ]);
+        }
+
+        fnc sourceCode() -> String
+        {
+            return r#"// App state:
+var name: String;
+
+// Render:
+Component::vbox([
+    Component::textField(app.name, fn(v: String) { app.name = v; }),
+    Component::label("Value: " + app.name)
+]);"#;
+        }
+    }
+}
