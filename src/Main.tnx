@@ -22,21 +22,28 @@ class Main
             f.close();
             ctx.response.content(js, "application/javascript; charset=utf-8").cors("*");
         });
-        // Body is the picked file's content as base64 text (see
-        // Component::fileUpload's own doc comment for why: this project's
-        // HttpRequest.body is a Tinox String, a C string internally, so
-        // raw binary with an embedded NUL byte would silently truncate --
-        // base64 has neither NUL nor high bytes). Base64::decodeBytes
-        // gives the real byte count for the demo's own "N bytes received"
-        // readout without ever materializing the decoded bytes as a Tinox
-        // string itself (same truncation risk again otherwise). Actually
-        // persisting the upload to disk byte-for-byte would need a
-        // byte-array-based file write this project's io module doesn't
-        // have yet -- a real, documented follow-up, not silently skipped.
+        // Body is ONE CHUNK of the picked file's content as base64 text
+        // (Component::fileUpload's client side splits any file into
+        // fixed-size chunks and POSTs them one at a time -- see its own
+        // doc comment: tinox.core.http_server hard-rejects any body over
+        // 4MB, so a whole multi-hundred-MB/GB file could never fit one
+        // request regardless). Base64::decodeBytes gives the real
+        // per-chunk byte count without ever materializing the decoded
+        // bytes as a Tinox string itself (a Tinox String is a C string
+        // internally -- raw bytes with an embedded NUL would silently
+        // truncate it). Actually persisting the upload to disk
+        // byte-for-byte would need a byte-array-based file write this
+        // project's io module doesn't have yet -- a real, documented
+        // follow-up, not silently skipped.
         assetServer.post("/upload", ctx => {
             let filename: String = ctx.request.getQuery("filename");
+            let chunkIndex: String = ctx.request.getQuery("chunkIndex");
+            let totalChunks: String = ctx.request.getQuery("totalChunks");
             let bytes: List<Int64> = Base64::decodeBytes(ctx.request.body);
-            ctx.response.text("received " + bytes.len().toString() + " bytes of " + filename).cors("*");
+            ctx.response.text(
+                "chunk " + (chunkIndex.toInt() + 1).toString() + "/" + totalChunks +
+                " of " + filename + ": " + bytes.len().toString() + " bytes"
+            ).cors("*");
         });
         // Answers the browser's CORS preflight: attaching an
         // xhr.upload.onprogress listener (Component::fileUpload's
