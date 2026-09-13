@@ -12,7 +12,7 @@ namespace tinoxuidemo.ui
         {
             let props: Map<String, String> = Map::new();
             props.insert("code", code);
-            return Component::jsComponent("tinox-code", ":8482/codeblock.js", props, fn(v: String) { });
+            return Component::jsComponent("tinox-code", "/codeblock.js", props, fn(v: String) { });
         }
     }
 }

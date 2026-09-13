@@ -6,5 +6,10 @@ services:
     build: .
     ports:
       - "8480:8480"
-      - "8481:8481"
+      # host:container -- container now binds 443 internally (the value
+      # baked into the served HTML for the browser's wss:// URL, see
+      # TinoxUiDemoApp.tnx's @TinoxUIApp comment); host-side stays 8481
+      # so an existing reverse-proxy ProxyPass target doesn't need to
+      # change, only what the app itself binds to inside the container.
+      - "8481:443"
       - "8482:8482"

@@ -25,4 +25,6 @@ artifactId = "json"
 version = "1.0.0"
 
 [docker]
-ports = [8480, 8481, 8482]
+# 443, not 8481: EXPOSE must match the container's real internal bind
+# (see TinoxUIApp's wsPort=443 and docker-compose.yml's port mapping).
+ports = [8480, 443, 8482]

@@ -23,7 +23,7 @@ namespace tinoxuidemo.pages
                     Component::checkbox(showProgress, onToggleProgress),
                     Component::label("Show upload progress (%/ETA)")
                 ]),
-                Component::fileUpload(":8482/upload", showProgress, onChange),
+                Component::fileUpload("/upload", showProgress, onChange),
                 Component::label(status)
             ]);
         }
@@ -40,7 +40,7 @@ Component::vbox([
         Component::checkbox(app.showProgress, fn(v: String) { app.showProgress = (v == "true"); }),
         Component::label("Show upload progress (%/ETA)")
     ]),
-    Component::fileUpload(":8482/upload", app.showProgress, fn(v: String) { app.pickedFile = v; }),
+    Component::fileUpload("/upload", app.showProgress, fn(v: String) { app.pickedFile = v; }),
     Component::label(app.pickedFile == "" ? "No file selected." : ("Picked: " + app.pickedFile))
 ]);"#;
         }

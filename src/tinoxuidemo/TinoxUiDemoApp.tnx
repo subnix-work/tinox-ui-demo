@@ -56,7 +56,15 @@ namespace tinoxuidemo
     // tinoxuidemo.ui.DocPage chrome. Navigation is plain app-level state
     // (activePage), same proven pattern as examples/tinox_ui_routed_demo
     // and petclinic.ui.PetClinicApp.
-    @TinoxUIApp(8480, 8481)
+    // wsPort is 443, not the "real" internal WS port -- it's the value
+    // baked into the served HTML for the browser to build its wss:// URL
+    // from (see tinox.core:ui's Assets.tnx connect()). Behind a reverse
+    // proxy that should only expose 443 externally, this must equal the
+    // proxy's own external port so the browser never needs a second port
+    // open -- the actual internal bind (this container, port 443) is
+    // mapped to whatever host port the proxy (Apache) targets internally,
+    // decoupled via Docker's own port mapping in docker-compose.yml.
+    @TinoxUIApp(8480, 443)
     class TinoxUiDemoApp
     {
         var initialized: Bool;

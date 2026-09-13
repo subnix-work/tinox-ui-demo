@@ -29,7 +29,7 @@ namespace tinoxuidemo.pages
             return r#"// tinoxuidemo.ui.CodeBlock:
 let props: Map<String, String> = Map::new();
 props.insert("code", sourceCode);
-Component::jsComponent("tinox-code", ":8482/codeblock.js", props, fn(v: String) { });
+Component::jsComponent("tinox-code", "/codeblock.js", props, fn(v: String) { });
 
 // assets/codeblock.js defines the actual <tinox-code> custom element --
 // served by a small companion HttpServer since @TinoxUIApp's own HTTP
