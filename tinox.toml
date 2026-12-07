@@ -1,5 +1,6 @@
 [package]
 name = "tinox-ui-demo"
+compiler = "2.9.11"
 version = "0.1.0"
 description = "A Vaadin-Sampler-style component gallery for the Tinox-UI widget library: every widget, live and interactive, with its own source code sample."
 entry = "src/Main.tnx"
@@ -7,22 +8,22 @@ entry = "src/Main.tnx"
 [[dependencies]]
 group = "tinox.core"
 artifactId = "ui"
-version = "1.0.11"
+version = "1.1.16"
 
 [[dependencies]]
 group = "tinox.core"
 artifactId = "http_server"
-version = "1.0.4"
+version = "1.2.15"
 
 [[dependencies]]
 group = "tinox.core"
 artifactId = "websocket"
-version = "1.0.3"
+version = "1.1.15"
 
 [[dependencies]]
 group = "tinox.core"
 artifactId = "json"
-version = "1.0.0"
+version = "1.1.13"
 
 [docker]
 # 443, not 8481: EXPOSE must match the container's real internal bind

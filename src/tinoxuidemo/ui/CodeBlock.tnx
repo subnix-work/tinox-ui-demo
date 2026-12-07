@@ -1,4 +1,4 @@
-import tinox.core.ui;
+import tinox.core.ui
 
 namespace tinoxuidemo.ui
 {
@@ -10,9 +10,9 @@ namespace tinoxuidemo.ui
     {
         fnc render(code: String) -> Component
         {
-            let props: Map<String, String> = Map::new();
-            props.insert("code", code);
-            return Component::jsComponent("tinox-code", "/codeblock.js", props, fn(v: String) { });
+            let props: Map<String, String> = Map::new()
+            props.insert("code", code)
+            return Component::jsComponent("tinox-code", "/codeblock.js", props, fn(v: String) { })
         }
     }
 }

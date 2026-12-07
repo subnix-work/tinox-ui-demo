@@ -1,8 +1,8 @@
 // Start: tinox run              (from inside tinox-ui-demo)
 // Open:  http://localhost:8480/
-import tinox.core.http_server;
-import tinox.core.base64;
-import tinoxuidemo.TinoxUiDemoApp;
+import tinox.core.http_server
+import tinox.core.base64
+import tinoxuidemo.TinoxUiDemoApp
 
 class Main
 {
@@ -15,13 +15,13 @@ class Main
     // XHR upload across ports is a real cross-origin request either way.
     fnc main() -> Int32
     {
-        let assetServer: HttpServer = HttpServer::new(8482);
+        let assetServer: HttpServer = HttpServer::new(8482)
         assetServer.get("/codeblock.js", ctx => {
-            let f = open("assets/codeblock.js");
-            let js: String = f.read();
-            f.close();
-            ctx.response.content(js, "application/javascript; charset=utf-8").cors("*");
-        });
+            let f = open("assets/codeblock.js")
+            let js: String = f.read()
+            f.close()
+            ctx.response.content(js, "application/javascript; charset=utf-8").cors("*")
+        })
         // Body is ONE CHUNK of the picked file's content as base64 text
         // (Component::fileUpload's client side splits any file into
         // fixed-size chunks and POSTs them one at a time -- see its own
@@ -36,15 +36,15 @@ class Main
         // project's io module doesn't have yet -- a real, documented
         // follow-up, not silently skipped.
         assetServer.post("/upload", ctx => {
-            let filename: String = ctx.request.getQuery("filename");
-            let chunkIndex: String = ctx.request.getQuery("chunkIndex");
-            let totalChunks: String = ctx.request.getQuery("totalChunks");
-            let bytes: List<Int64> = Base64::decodeBytes(ctx.request.body);
+            let filename: String = ctx.request.getQuery("filename")
+            let chunkIndex: String = ctx.request.getQuery("chunkIndex")
+            let totalChunks: String = ctx.request.getQuery("totalChunks")
+            let bytes: List<Int64> = Base64::decodeBytes(ctx.request.body)
             ctx.response.text(
                 "chunk " + (chunkIndex.toInt() + 1).toString() + "/" + totalChunks +
                 " of " + filename + ": " + bytes.len().toString() + " bytes"
-            ).cors("*");
-        });
+            ).cors("*")
+        })
         // Answers the browser's CORS preflight: attaching an
         // xhr.upload.onprogress listener (Component::fileUpload's
         // showProgress path) disqualifies the real POST from "simple CORS
@@ -53,9 +53,9 @@ class Main
         // same CORS headers, or the browser blocks the real request with
         // no server-side sign of why.
         assetServer.options("/upload", ctx => {
-            ctx.response.noContent().cors("*");
-        });
-        assetServer.listen();
-        return 0;
+            ctx.response.noContent().cors("*")
+        })
+        assetServer.listen()
+        return 0
     }
 }

@@ -4,8 +4,8 @@ namespace tinoxuidemo.pages
     // against any class, no special base type required.
     class GridPerson
     {
-        var name: String;
-        var role: String;
-        var active: Bool;
+        var name: String
+        var role: String
+        var active: Bool
     }
 }

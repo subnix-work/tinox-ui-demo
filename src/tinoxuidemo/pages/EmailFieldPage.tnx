@@ -1,14 +1,14 @@
-import tinox.core.ui;
+import tinox.core.ui
 
 namespace tinoxuidemo.pages
 {
     class EmailFieldPage
     {
-        fnc title() -> String { return "EmailField"; }
+        fnc title() -> String { return "EmailField" }
 
         fnc description() -> String
         {
-            return "Component::emailField(value, onChange) uses <input type=\"email\"> -- the browser applies its own basic email-shape validation UI.";
+            return "Component::emailField(value, onChange) uses <input type=\"email\"> -- the browser applies its own basic email-shape validation UI."
         }
 
         fnc demo(value: String, onChange: fnc(String) -> Nothing) -> Component
@@ -16,7 +16,7 @@ namespace tinoxuidemo.pages
             return Component::vbox([
                 Component::emailField(value, onChange),
                 Component::label("Value: " + value)
-            ]);
+            ])
         }
 
         fnc sourceCode() -> String
@@ -28,7 +28,7 @@ var email: String;
 Component::vbox([
     Component::emailField(app.email, fn(v: String) { app.email = v; }),
     Component::label("Value: " + app.email)
-]);"#;
+]);"#
         }
     }
 }

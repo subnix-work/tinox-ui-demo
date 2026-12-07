@@ -1,0 +1,145 @@
+import tinox.core.ui
+
+namespace tinoxuidemo.ui
+{
+    // "Tinox Flat": the gallery's own theme. Flat Material surfaces (no glass,
+    // no glow, hairline borders instead of shadows), an indigo primary with a
+    // teal secondary accent, generous spacing and large touch targets.
+    //
+    // It is layered on top of tinox.core.ui's shared Material component rules
+    // (Theme::materialCss -- tabs, dialog, datagrid, menubar, ...), so every
+    // widget stays covered; only the palette and the look are replaced. Mounted
+    // as a raw <style> after the shell's own stylesheet, so it wins on order.
+    class FlatTheme
+    {
+        // Any theme name the gallery's picker offers: ours, else a tinox.core.ui built-in.
+        fnc forName(name: String) -> String
+        {
+            if (name == "flat") { return FlatTheme::css(false) }
+            if (name == "flat-dark") { return FlatTheme::css(true) }
+            return Theme::css(name)
+        }
+
+        fnc css(dark: Bool) -> String
+        {
+            var palette: String = r#"
+  :root {
+    color-scheme: light;
+    --tinox-base: #f3f4fa;
+    --tinox-surface: #ffffff;
+    --tinox-surface-container: #eef0f8;
+    --tinox-text: #1a1d2e;
+    --tinox-text2: #5a6078;
+    --tinox-primary: #4f46e5;
+    --tinox-primary-text: #4338ca;
+    --tinox-primary-contrast: #ffffff;
+    --tinox-primary-10: #eceafd;
+    --tinox-accent-2: #0d9488;
+    --tinox-error: #dc2626;
+    --tinox-success: #15803d;
+    --tinox-outline: #c6cade;
+    --tinox-glass-border: #e2e5f1;
+    --tinox-shadow: 0 1px 2px rgba(26, 29, 46, 0.06), 0 8px 24px rgba(26, 29, 46, 0.08);
+    --tinox-scrim: rgba(20, 22, 40, 0.45);
+  }
+"#
+            if (dark) {
+                palette = r#"
+  :root {
+    color-scheme: dark;
+    --tinox-base: #0e1120;
+    --tinox-surface: #171a2d;
+    --tinox-surface-container: #1f2339;
+    --tinox-text: #e8eaf6;
+    --tinox-text2: #a3a9c6;
+    --tinox-primary: #8b8cff;
+    --tinox-primary-text: #a9aaff;
+    --tinox-primary-contrast: #11122b;
+    --tinox-primary-10: #262a55;
+    --tinox-accent-2: #2dd4bf;
+    --tinox-error: #f87171;
+    --tinox-success: #4ade80;
+    --tinox-outline: #3a4062;
+    --tinox-glass-border: #2a2f4d;
+    --tinox-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+    --tinox-scrim: rgba(0, 0, 0, 0.6);
+  }
+"#
+            }
+            return palette + Theme::materialCss() + FlatTheme::overrides()
+        }
+
+        fnc overrides() -> String
+        {
+            return r#"
+  :root {
+    --tinox-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+    --tinox-font-display: var(--tinox-font);
+    --tinox-radius-m: 10px;
+    --tinox-radius-l: 16px;
+  }
+  ::selection { background: var(--tinox-primary-10); color: var(--tinox-primary-text); }
+  html { scroll-behavior: smooth; }
+  body { background: var(--tinox-base); color: var(--tinox-text); -webkit-font-smoothing: antialiased; }
+  #tinox-ui-root { max-width: none; padding: 0; gap: 0; }
+
+  h1 { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.03em; margin: 0 0 0.35rem; }
+  h2 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+  h3 {
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--tinox-primary-text); margin: 1.5rem 0 0.6rem;
+  }
+
+  button {
+    border-radius: 10px; min-height: 40px; padding: 0.5rem 1.15rem; font-size: 0.92rem; font-weight: 600;
+    background: var(--tinox-primary); color: var(--tinox-primary-contrast); border: 0; box-shadow: none;
+  }
+  button:hover { filter: brightness(1.1); box-shadow: none; }
+  button:active { filter: brightness(0.92); transform: translateY(1px); }
+
+  input, textarea, select {
+    min-height: 42px; font-size: 0.95rem; padding: 0.55rem 0.85rem; border-radius: 10px;
+    background: var(--tinox-surface); border: 1.5px solid var(--tinox-glass-border);
+  }
+  input:hover, textarea:hover, select:hover { border-color: var(--tinox-outline); }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--tinox-primary); box-shadow: 0 0 0 3px var(--tinox-primary-10);
+  }
+  input[type="checkbox"], input[type="radio"] { min-height: 20px; border-radius: 6px; }
+  input[type="range"] { min-height: 32px; }
+
+  a { border-radius: 10px; text-decoration: none; font-weight: 500; }
+  a:hover { background: var(--tinox-primary-10); color: var(--tinox-primary-text); }
+
+  progress, progress::-webkit-progress-bar { background: var(--tinox-surface-container); border-radius: 999px; }
+  progress { height: 8px; }
+  progress::-webkit-progress-value {
+    background: linear-gradient(90deg, var(--tinox-primary), var(--tinox-accent-2)); border-radius: 999px;
+  }
+
+  .tinox-tabs-header { border-bottom: 1px solid var(--tinox-glass-border); }
+  .tinox-tab { border-radius: 10px 10px 0 0; min-height: 44px; font-weight: 500; }
+  .tinox-tab-active { color: var(--tinox-primary-text); font-weight: 600; }
+
+  .tinox-dialog-box { border-radius: 20px; }
+  .tinox-notification { border-radius: 12px; border: 1px solid var(--tinox-glass-border); border-left-width: 4px; border-left-color: var(--tinox-primary); }
+  .tinox-notification-success { border-left-color: var(--tinox-success); }
+  .tinox-notification-error { border-left-color: var(--tinox-error); }
+
+  .tinox-accordion-section { background: var(--tinox-surface); border-radius: 12px; }
+  .tinox-accordion-header { color: var(--tinox-text); }
+
+  table.tinox-datagrid { border-radius: 14px; }
+  table.tinox-datagrid th { font-weight: 600; color: var(--tinox-text2); }
+  table.tinox-datagrid tr:last-child td { border-bottom: 0; }
+
+  .tinox-split-divider { background: var(--tinox-glass-border); }
+
+  /* Gallery chrome (classes are set via inline styles in Sidebar/DocPage; these
+     are the hover states inline styles cannot express). */
+  tinox-code { display: block; }
+  tinox-code pre { border-radius: 12px !important; font-size: 0.85rem; line-height: 1.55; }
+"#
+        }
+    }
+}

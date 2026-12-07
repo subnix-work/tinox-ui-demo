@@ -1,14 +1,14 @@
-import tinox.core.ui;
+import tinox.core.ui
 
 namespace tinoxuidemo.pages
 {
     class ConfirmDialogPage
     {
-        fnc title() -> String { return "ConfirmDialog"; }
+        fnc title() -> String { return "ConfirmDialog" }
 
         fnc description() -> String
         {
-            return "Component::confirmDialog(title, message, open, onConfirm, onCancel) is a \"Confirm\"/\"Cancel\" convenience wrapper over dialog().";
+            return "Component::confirmDialog(title, message, open, onConfirm, onCancel) is a \"Confirm\"/\"Cancel\" convenience wrapper over dialog()."
         }
 
         fnc demo(open: Bool, onOpen: fnc(String) -> Nothing, onConfirm: fnc(String) -> Nothing, onCancel: fnc(String) -> Nothing) -> Component
@@ -16,7 +16,7 @@ namespace tinoxuidemo.pages
             return Component::vbox([
                 Component::button("Delete item", onOpen),
                 Component::confirmDialog("Delete item?", "This cannot be undone.", open, onConfirm, onCancel)
-            ]);
+            ])
         }
 
         fnc sourceCode() -> String
@@ -32,7 +32,7 @@ Component::vbox([
         fn(v: String) { app.confirmOpen = false; /* perform delete */ },
         fn(v: String) { app.confirmOpen = false; }
     )
-]);"#;
+]);"#
         }
     }
 }

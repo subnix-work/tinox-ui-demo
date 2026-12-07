@@ -1,14 +1,14 @@
-import tinox.core.ui;
+import tinox.core.ui
 
 namespace tinoxuidemo.pages
 {
     class TextAreaPage
     {
-        fnc title() -> String { return "TextArea"; }
+        fnc title() -> String { return "TextArea" }
 
         fnc description() -> String
         {
-            return "Component::textArea(value, onChange) is a multi-line text input, same binding shape as textField.";
+            return "Component::textArea(value, onChange) is a multi-line text input, same binding shape as textField."
         }
 
         fnc demo(value: String, onChange: fnc(String) -> Nothing) -> Component
@@ -16,7 +16,7 @@ namespace tinoxuidemo.pages
             return Component::vbox([
                 Component::textArea(value, onChange),
                 Component::label("Length: " + value.len().toString() + " characters")
-            ]);
+            ])
         }
 
         fnc sourceCode() -> String
@@ -28,7 +28,7 @@ var notes: String;
 Component::vbox([
     Component::textArea(app.notes, fn(v: String) { app.notes = v; }),
     Component::label("Length: " + app.notes.len().toString() + " characters")
-]);"#;
+]);"#
         }
     }
 }

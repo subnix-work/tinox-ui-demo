@@ -2,8 +2,8 @@ namespace tinoxuidemo.catalog
 {
     class CatalogEntry
     {
-        var id: String;
-        var label: String;
-        var category: String;
+        var id: String
+        var label: String
+        var category: String
     }
 }

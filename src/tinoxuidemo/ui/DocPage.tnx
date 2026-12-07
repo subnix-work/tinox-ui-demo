@@ -1,5 +1,5 @@
-import tinox.core.ui;
-import tinoxuidemo.ui.CodeBlock;
+import tinox.core.ui
+import tinoxuidemo.ui.CodeBlock
 
 namespace tinoxuidemo.ui
 {
@@ -11,14 +11,15 @@ namespace tinoxuidemo.ui
     {
         fnc render(title: String, description: String, demo: Component, sourceCode: String) -> Component
         {
+            let card: String = "background:var(--tinox-surface,var(--tinox-glass));border:1px solid var(--tinox-glass-border);box-shadow:inset 0 3px 0 var(--tinox-primary);border-radius:16px;padding:24px;"
             return Component::vbox([
                 Component::heading(title, 1),
-                Component::label(description),
+                Component::label(description).withStyle("color:var(--tinox-text2);max-width:46rem;line-height:1.6;"),
                 Component::heading("Live Demo", 3),
-                demo,
+                Component::vbox([demo]).withStyle(card),
                 Component::heading("Source", 3),
                 CodeBlock::render(sourceCode)
-            ]);
+            ]).withStyle("max-width:60rem;")
         }
     }
 }

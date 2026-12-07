@@ -1,14 +1,14 @@
-import tinox.core.ui;
+import tinox.core.ui
 
 namespace tinoxuidemo.pages
 {
     class VBoxPage
     {
-        fnc title() -> String { return "VBox"; }
+        fnc title() -> String { return "VBox" }
 
         fnc description() -> String
         {
-            return "Component::vbox(children) stacks its children vertically -- the most-used layout container in every Tinox-UI app.";
+            return "Component::vbox(children) stacks its children vertically -- the most-used layout container in every Tinox-UI app."
         }
 
         fnc demo() -> Component
@@ -17,7 +17,7 @@ namespace tinoxuidemo.pages
                 Component::label("Item 1").withStyle("background:#1e293b;padding:8px;"),
                 Component::label("Item 2").withStyle("background:#1e293b;padding:8px;"),
                 Component::label("Item 3").withStyle("background:#1e293b;padding:8px;")
-            ]);
+            ])
         }
 
         fnc sourceCode() -> String
@@ -26,7 +26,7 @@ namespace tinoxuidemo.pages
     Component::label("Item 1").withStyle("background:#1e293b;padding:8px;"),
     Component::label("Item 2").withStyle("background:#1e293b;padding:8px;"),
     Component::label("Item 3").withStyle("background:#1e293b;padding:8px;")
-]);"#;
+]);"#
         }
     }
 }

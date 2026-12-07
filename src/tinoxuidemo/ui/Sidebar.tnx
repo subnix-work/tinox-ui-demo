@@ -1,6 +1,6 @@
-import tinox.core.ui;
-import tinoxuidemo.catalog.CatalogEntry;
-import tinoxuidemo.catalog.ComponentCatalog;
+import tinox.core.ui
+import tinoxuidemo.catalog.CatalogEntry
+import tinoxuidemo.catalog.ComponentCatalog
 
 namespace tinoxuidemo.ui
 {
@@ -8,42 +8,49 @@ namespace tinoxuidemo.ui
     {
         fnc render(activeId: String, onSelect: fnc(String) -> Nothing) -> Component
         {
-            let entries: List<CatalogEntry> = ComponentCatalog.all();
-            let categories: List<String> = ComponentCatalog.categories();
+            let entries: List<CatalogEntry> = ComponentCatalog::all()
+            let categories: List<String> = ComponentCatalog::categories()
 
             var sections: List<Component> = [
-                Component::heading("Tinox-UI Gallery", 2),
-                Component::link("Overview", "overview", onSelect).withStyle("display:block;padding:4px 0;font-weight:600;")
-            ];
+                Component::link("Overview", "overview", fn(v: String) { onSelect("overview") }).withStyle(Sidebar::itemStyle(activeId == "overview"))
+            ]
 
-            var ci: Int64 = 0;
+            var ci: Int64 = 0
             while ci < categories.len()
             {
-                let category: String = categories[ci];
-                var links: List<Component> = [Component::label(category).withStyle("font-weight:700;margin-top:14px;display:block;")];
+                let category: String = categories[ci]
+                var links: List<Component> = [Component::label(category).withStyle("display:block;margin:18px 12px 6px;font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--tinox-text2);")]
 
-                var ei: Int64 = 0;
+                var ei: Int64 = 0
                 while ei < entries.len()
                 {
-                    let entry: CatalogEntry = entries[ei];
+                    let entry: CatalogEntry = entries[ei]
                     if (entry.category == category)
                     {
-                        let entryId: String = entry.id;
-                        var style: String = "display:block;padding:3px 0;";
-                        if (entry.id == activeId)
-                        {
-                            style = "display:block;padding:3px 0;font-weight:700;color:#22d3ee;";
-                        }
-                        links.push(Component::link(entry.label, entryId, fn(v: String) { onSelect(entryId); }).withStyle(style));
+                        let entryId: String = entry.id
+                        let style: String = Sidebar::itemStyle(entry.id == activeId)
+                        links.push(Component::link(entry.label, entryId, fn(v: String) { onSelect(entryId) }).withStyle(style))
                     }
-                    ei = ei + 1;
+                    ei = ei + 1
                 }
 
-                sections.push(Component::vbox(links));
-                ci = ci + 1;
+                sections.push(Component::vbox(links).withStyle("gap:2px;"))
+                ci = ci + 1
             }
 
-            return Component::vbox(sections).withStyle("min-width:220px;");
+            return Component::vbox(sections).withStyle("width:248px;flex-shrink:0;box-sizing:border-box;gap:2px;scrollbar-width:thin;padding:12px;background:var(--tinox-surface,var(--tinox-glass));border:1px solid var(--tinox-glass-border);border-radius:16px;position:sticky;top:16px;align-self:flex-start;max-height:calc(100vh - 32px);overflow-y:auto;")
+        }
+
+        // One nav entry: a rounded row; the active one is a filled tinted pill
+        // with a primary-coloured label (theme variables, so it follows the
+        // selected theme instead of a hard-coded colour).
+        fnc itemStyle(active: Bool) -> String
+        {
+            if (active)
+            {
+                return "display:block;padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:600;background:var(--tinox-primary-10);color:var(--tinox-primary-text);"
+            }
+            return "display:block;padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:500;color:var(--tinox-text);"
         }
     }
 }

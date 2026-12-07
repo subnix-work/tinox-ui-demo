@@ -1,23 +1,23 @@
-import tinox.core.ui;
+import tinox.core.ui
 
 namespace tinoxuidemo.pages
 {
     class CheckboxPage
     {
-        fnc title() -> String { return "Checkbox"; }
+        fnc title() -> String { return "Checkbox" }
 
         fnc description() -> String
         {
-            return "Component::checkbox(checked, onChange) reports the new state as \"true\"/\"false\" on change.";
+            return "Component::checkbox(checked, onChange) reports the new state as \"true\"/\"false\" on change."
         }
 
         fnc demo(checked: Bool, onChange: fnc(String) -> Nothing) -> Component
         {
-            let stateText: String = checked ? "checked" : "unchecked";
+            let stateText: String = checked ? "checked" : "unchecked"
             return Component::vbox([
                 Component::checkbox(checked, onChange),
                 Component::label("State: " + stateText)
-            ]);
+            ])
         }
 
         fnc sourceCode() -> String
@@ -29,7 +29,7 @@ var agreed: Bool;
 Component::vbox([
     Component::checkbox(app.agreed, fn(v: String) { app.agreed = (v == "true"); }),
     Component::label("State: " + (app.agreed ? "checked" : "unchecked"))
-]);"#;
+]);"#
         }
     }
 }

@@ -1,14 +1,14 @@
-import tinox.core.ui;
+import tinox.core.ui
 
 namespace tinoxuidemo.pages
 {
     class DatePickerPage
     {
-        fnc title() -> String { return "DatePicker"; }
+        fnc title() -> String { return "DatePicker" }
 
         fnc description() -> String
         {
-            return "Component::datePicker(value, onChange) binds a native <input type=\"date\">. value/onChange use \"YYYY-MM-DD\" strings -- there is no separate Date type in Tinox's stdlib.";
+            return "Component::datePicker(value, onChange) binds a native <input type=\"date\">. value/onChange use \"YYYY-MM-DD\" strings -- there is no separate Date type in Tinox's stdlib."
         }
 
         fnc demo(value: String, onChange: fnc(String) -> Nothing) -> Component
@@ -16,7 +16,7 @@ namespace tinoxuidemo.pages
             return Component::vbox([
                 Component::datePicker(value, onChange),
                 Component::label("Value: " + value)
-            ]);
+            ])
         }
 
         fnc sourceCode() -> String
@@ -28,7 +28,7 @@ var birthDate: String;   // "YYYY-MM-DD"
 Component::vbox([
     Component::datePicker(app.birthDate, fn(v: String) { app.birthDate = v; }),
     Component::label("Value: " + app.birthDate)
-]);"#;
+]);"#
         }
     }
 }

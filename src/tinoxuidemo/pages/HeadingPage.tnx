@@ -1,14 +1,14 @@
-import tinox.core.ui;
+import tinox.core.ui
 
 namespace tinoxuidemo.pages
 {
     class HeadingPage
     {
-        fnc title() -> String { return "Heading"; }
+        fnc title() -> String { return "Heading" }
 
         fnc description() -> String
         {
-            return "Component::heading(text, level) renders an h1..h6 element. level (1-6) is clamped client-side to that range.";
+            return "Component::heading(text, level) renders an h1..h6 element. level (1-6) is clamped client-side to that range."
         }
 
         fnc demo() -> Component
@@ -20,7 +20,7 @@ namespace tinoxuidemo.pages
                 Component::heading("Heading level 4", 4),
                 Component::heading("Heading level 5", 5),
                 Component::heading("Heading level 6", 6)
-            ]);
+            ])
         }
 
         fnc sourceCode() -> String
@@ -32,7 +32,7 @@ namespace tinoxuidemo.pages
     Component::heading("Heading level 4", 4),
     Component::heading("Heading level 5", 5),
     Component::heading("Heading level 6", 6)
-]);"#;
+]);"#
         }
     }
 }

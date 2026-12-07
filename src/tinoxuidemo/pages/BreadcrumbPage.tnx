@@ -1,24 +1,24 @@
-import tinox.core.ui;
+import tinox.core.ui
 
 namespace tinoxuidemo.pages
 {
     class BreadcrumbPage
     {
-        fnc title() -> String { return "Breadcrumb"; }
+        fnc title() -> String { return "Breadcrumb" }
 
         fnc description() -> String
         {
-            return "Component::breadcrumb(items, paths, onNavigate) renders a trail of Links, separated by \"/\" -- the last item is plain text (the current page).";
+            return "Component::breadcrumb(items, paths, onNavigate) renders a trail of Links, separated by \"/\" -- the last item is plain text (the current page)."
         }
 
         fnc demo(clicks: Int64, onNavigate: fnc(String) -> Nothing) -> Component
         {
-            let items: List<String> = ["Home", "Components", "Breadcrumb"];
-            let paths: List<String> = ["/", "/components", "/components/breadcrumb"];
+            let items: List<String> = ["Home", "Components", "Breadcrumb"]
+            let paths: List<String> = ["/", "/components", "/components/breadcrumb"]
             return Component::vbox([
                 Component::breadcrumb(items, paths, onNavigate),
                 Component::label("Navigated " + clicks.toString() + " time(s).")
-            ]);
+            ])
         }
 
         fnc sourceCode() -> String
@@ -26,7 +26,7 @@ namespace tinoxuidemo.pages
             return r#"let items: List<String> = ["Home", "Components", "Breadcrumb"];
 let paths: List<String> = ["/", "/components", "/components/breadcrumb"];
 
-Component::breadcrumb(items, paths, fn(path: String) { app.navCount = app.navCount + 1; });"#;
+Component::breadcrumb(items, paths, fn(path: String) { app.navCount = app.navCount + 1; });"#
         }
     }
 }

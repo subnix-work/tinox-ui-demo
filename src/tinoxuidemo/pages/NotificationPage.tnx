@@ -1,23 +1,23 @@
-import tinox.core.ui;
+import tinox.core.ui
 
 namespace tinoxuidemo.pages
 {
     class NotificationPage
     {
-        fnc title() -> String { return "Notification"; }
+        fnc title() -> String { return "Notification" }
 
         fnc description() -> String
         {
-            return "Component::notification(message, kind) is a purely presentational toast. kind is \"info\" | \"success\" | \"error\" (anything else falls back to \"info\" client-side).";
+            return "Component::notification(message, kind) is a purely presentational toast. kind is \"info\" | \"success\" | \"error\" (anything else falls back to \"info\" client-side)."
         }
 
         fnc demo(kind: String, onChangeKind: fnc(String) -> Nothing) -> Component
         {
-            let kinds: List<String> = ["info", "success", "error"];
+            let kinds: List<String> = ["info", "success", "error"]
             return Component::vbox([
                 Component::dropdown(kinds, kind, onChangeKind),
                 Component::notification("This is a \"" + kind + "\" notification.", kind)
-            ]);
+            ])
         }
 
         fnc sourceCode() -> String
@@ -30,7 +30,7 @@ let kinds: List<String> = ["info", "success", "error"];
 Component::vbox([
     Component::dropdown(kinds, app.kind, fn(v: String) { app.kind = v; }),
     Component::notification("This is a notification.", app.kind)
-]);"#;
+]);"#
         }
     }
 }

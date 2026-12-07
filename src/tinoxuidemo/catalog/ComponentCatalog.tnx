@@ -1,4 +1,4 @@
-import tinoxuidemo.catalog.CatalogEntry;
+import tinoxuidemo.catalog.CatalogEntry
 
 namespace tinoxuidemo.catalog
 {
@@ -57,7 +57,7 @@ namespace tinoxuidemo.catalog
                 CatalogEntry { id: "jscomponent", label: "JsComponent", category: "Advanced" },
                 CatalogEntry { id: "html", label: "Html (raw)", category: "Advanced" },
                 CatalogEntry { id: "tooltip", label: "Tooltip (withTooltip)", category: "Advanced" }
-            ];
+            ]
         }
 
         fnc categories() -> List<String>
@@ -69,7 +69,7 @@ namespace tinoxuidemo.catalog
                 "Data Display",
                 "Overlays & Navigation",
                 "Advanced"
-            ];
+            ]
         }
     }
 }

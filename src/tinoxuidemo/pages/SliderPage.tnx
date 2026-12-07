@@ -1,14 +1,14 @@
-import tinox.core.ui;
+import tinox.core.ui
 
 namespace tinoxuidemo.pages
 {
     class SliderPage
     {
-        fnc title() -> String { return "Slider"; }
+        fnc title() -> String { return "Slider" }
 
         fnc description() -> String
         {
-            return "Component::slider(value, min, max, onChange) is a range input. Unlike every other field here it reports on every drag movement (the \"input\" event), not just on release.";
+            return "Component::slider(value, min, max, onChange) is a range input. Unlike every other field here it reports on every drag movement (the \"input\" event), not just on release."
         }
 
         fnc demo(value: Float64, onChange: fnc(Float64) -> Nothing) -> Component
@@ -16,7 +16,7 @@ namespace tinoxuidemo.pages
             return Component::vbox([
                 Component::slider(value, 0.0, 100.0, onChange),
                 Component::label("Value: " + value.toString())
-            ]);
+            ])
         }
 
         fnc sourceCode() -> String
@@ -28,7 +28,7 @@ var volume: Float64;
 Component::vbox([
     Component::slider(app.volume, 0.0, 100.0, fn(v: Float64) { app.volume = v; }),
     Component::label("Value: " + app.volume.toString())
-]);"#;
+]);"#
         }
     }
 }

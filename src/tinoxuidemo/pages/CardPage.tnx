@@ -1,14 +1,14 @@
-import tinox.core.ui;
+import tinox.core.ui
 
 namespace tinoxuidemo.pages
 {
     class CardPage
     {
-        fnc title() -> String { return "Card"; }
+        fnc title() -> String { return "Card" }
 
         fnc description() -> String
         {
-            return "Component::card(title, content) is a titled, bordered content box -- a pure server-side composition of vbox()/heading()/withStyle().";
+            return "Component::card(title, content) is a titled, bordered content box -- a pure server-side composition of vbox()/heading()/withStyle()."
         }
 
         fnc demo() -> Component
@@ -16,7 +16,7 @@ namespace tinoxuidemo.pages
             return Component::card("Order #4711", Component::vbox([
                 Component::label("Status: Shipped"),
                 Component::label("Total: $42.00")
-            ]));
+            ]))
         }
 
         fnc sourceCode() -> String
@@ -24,7 +24,7 @@ namespace tinoxuidemo.pages
             return r#"Component::card("Order #4711", Component::vbox([
     Component::label("Status: Shipped"),
     Component::label("Total: $42.00")
-]));"#;
+]));"#
         }
     }
 }

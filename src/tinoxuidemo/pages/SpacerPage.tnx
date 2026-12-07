@@ -1,14 +1,14 @@
-import tinox.core.ui;
+import tinox.core.ui
 
 namespace tinoxuidemo.pages
 {
     class SpacerPage
     {
-        fnc title() -> String { return "Spacer"; }
+        fnc title() -> String { return "Spacer" }
 
         fnc description() -> String
         {
-            return "Component::spacer() is a flex-grow div with no text/props of its own -- useful inside an hbox/vbox to push siblings apart.";
+            return "Component::spacer() is a flex-grow div with no text/props of its own -- useful inside an hbox/vbox to push siblings apart."
         }
 
         fnc demo() -> Component
@@ -17,7 +17,7 @@ namespace tinoxuidemo.pages
                 Component::button("Left", fn(v: String) { }),
                 Component::spacer(),
                 Component::button("Right", fn(v: String) { })
-            ]);
+            ])
         }
 
         fnc sourceCode() -> String
@@ -26,7 +26,7 @@ namespace tinoxuidemo.pages
     Component::button("Left", fn(v: String) { }),
     Component::spacer(),
     Component::button("Right", fn(v: String) { })
-]);"#;
+]);"#
         }
     }
 }

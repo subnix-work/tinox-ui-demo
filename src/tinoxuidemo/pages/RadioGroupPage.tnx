@@ -1,23 +1,23 @@
-import tinox.core.ui;
+import tinox.core.ui
 
 namespace tinoxuidemo.pages
 {
     class RadioGroupPage
     {
-        fnc title() -> String { return "RadioGroup"; }
+        fnc title() -> String { return "RadioGroup" }
 
         fnc description() -> String
         {
-            return "Component::radioGroup(options, selected, onChange) renders a set of mutually exclusive radio buttons; onChange reports the newly selected option's text.";
+            return "Component::radioGroup(options, selected, onChange) renders a set of mutually exclusive radio buttons; onChange reports the newly selected option's text."
         }
 
         fnc demo(selected: String, onChange: fnc(String) -> Nothing) -> Component
         {
-            let options: List<String> = ["Red", "Green", "Blue"];
+            let options: List<String> = ["Red", "Green", "Blue"]
             return Component::vbox([
                 Component::radioGroup(options, selected, onChange),
                 Component::label("Selected: " + selected)
-            ]);
+            ])
         }
 
         fnc sourceCode() -> String
@@ -30,7 +30,7 @@ let options: List<String> = ["Red", "Green", "Blue"];
 Component::vbox([
     Component::radioGroup(options, app.color, fn(v: String) { app.color = v; }),
     Component::label("Selected: " + app.color)
-]);"#;
+]);"#
         }
     }
 }

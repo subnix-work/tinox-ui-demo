@@ -1,14 +1,14 @@
-import tinox.core.ui;
+import tinox.core.ui
 
 namespace tinoxuidemo.pages
 {
     class TextFieldPage
     {
-        fnc title() -> String { return "TextField"; }
+        fnc title() -> String { return "TextField" }
 
         fnc description() -> String
         {
-            return "Component::textField(value, onChange) is a single-line text input, bound to a plain String field.";
+            return "Component::textField(value, onChange) is a single-line text input, bound to a plain String field."
         }
 
         fnc demo(value: String, onChange: fnc(String) -> Nothing) -> Component
@@ -16,7 +16,7 @@ namespace tinoxuidemo.pages
             return Component::vbox([
                 Component::textField(value, onChange),
                 Component::label("Value: " + value)
-            ]);
+            ])
         }
 
         fnc sourceCode() -> String
@@ -28,7 +28,7 @@ var name: String;
 Component::vbox([
     Component::textField(app.name, fn(v: String) { app.name = v; }),
     Component::label("Value: " + app.name)
-]);"#;
+]);"#
         }
     }
 }

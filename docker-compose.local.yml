@@ -1,0 +1,10 @@
+# Local-only override: the served HTML tells the browser to open
+# ws://<host>:443/__tinoxui (see @TinoxUIApp(8480, 443)), so for a direct
+# visit to http://localhost:8480/ the host must expose 443 as well.
+# Do NOT use on the proxy host -- Apache already owns 443 there.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up
+services:
+  tinox-ui-demo:
+    ports:
+      - "443:443"

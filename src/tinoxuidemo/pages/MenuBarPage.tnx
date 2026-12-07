@@ -1,23 +1,23 @@
-import tinox.core.ui;
+import tinox.core.ui
 
 namespace tinoxuidemo.pages
 {
     class MenuBarPage
     {
-        fnc title() -> String { return "MenuBar"; }
+        fnc title() -> String { return "MenuBar" }
 
         fnc description() -> String
         {
-            return "Component::menuBar(menus, onSelect) renders a horizontal menu bar, one dropdown per top-level item. Each entry in menus is \"Label:Sub1,Sub2,Sub3\". onSelect reports \"TopLabel:SubLabel\" for the clicked item.";
+            return "Component::menuBar(menus, onSelect) renders a horizontal menu bar, one dropdown per top-level item. Each entry in menus is \"Label:Sub1,Sub2,Sub3\". onSelect reports \"TopLabel:SubLabel\" for the clicked item."
         }
 
         fnc demo(lastSelection: String, onSelect: fnc(String) -> Nothing) -> Component
         {
-            let menus: List<String> = ["File:New,Open,Save", "Edit:Cut,Copy,Paste", "Help:About"];
+            let menus: List<String> = ["File:New,Open,Save", "Edit:Cut,Copy,Paste", "Help:About"]
             return Component::vbox([
                 Component::menuBar(menus, onSelect),
                 Component::label("Last selection: " + lastSelection)
-            ]);
+            ])
         }
 
         fnc sourceCode() -> String
@@ -30,7 +30,7 @@ let menus: List<String> = ["File:New,Open,Save", "Edit:Cut,Copy,Paste", "Help:Ab
 Component::vbox([
     Component::menuBar(menus, fn(v: String) { app.lastMenuSelection = v; }),
     Component::label("Last selection: " + app.lastMenuSelection)
-]);"#;
+]);"#
         }
     }
 }

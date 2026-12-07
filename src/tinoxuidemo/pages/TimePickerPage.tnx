@@ -1,14 +1,14 @@
-import tinox.core.ui;
+import tinox.core.ui
 
 namespace tinoxuidemo.pages
 {
     class TimePickerPage
     {
-        fnc title() -> String { return "TimePicker"; }
+        fnc title() -> String { return "TimePicker" }
 
         fnc description() -> String
         {
-            return "Component::timePicker(value, onChange) binds a native <input type=\"time\">. value/onChange use \"HH:MM\" strings.";
+            return "Component::timePicker(value, onChange) binds a native <input type=\"time\">. value/onChange use \"HH:MM\" strings."
         }
 
         fnc demo(value: String, onChange: fnc(String) -> Nothing) -> Component
@@ -16,7 +16,7 @@ namespace tinoxuidemo.pages
             return Component::vbox([
                 Component::timePicker(value, onChange),
                 Component::label("Value: " + value)
-            ]);
+            ])
         }
 
         fnc sourceCode() -> String
@@ -28,7 +28,7 @@ var appointmentTime: String;   // "HH:MM"
 Component::vbox([
     Component::timePicker(app.appointmentTime, fn(v: String) { app.appointmentTime = v; }),
     Component::label("Value: " + app.appointmentTime)
-]);"#;
+]);"#
         }
     }
 }
