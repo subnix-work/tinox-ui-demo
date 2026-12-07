@@ -106,7 +106,7 @@ namespace tinoxuidemo
             if (!this.initialized)
             {
                 this.activePage = "overview"
-                this.theme = "flat"
+                this.theme = "flat-dark"
                 this.textFieldValue = ""
                 this.textAreaValue = ""
                 this.radioSelected = "Red"
